@@ -136,7 +136,7 @@ footer .wrap{display:grid;gap:0;padding-block:8px 24px}footer .wrap>button{borde
 .chips button{min-height:44px}
 dialog{top:var(--vt,0px);bottom:auto;height:var(--vh,100dvh);max-height:var(--vh,100dvh)}
 dialog[open]{animation:hoch .26s cubic-bezier(.2,.8,.2,1)}@keyframes hoch{from{transform:translateY(40px);opacity:0}}
-.tastatur .dfoot{padding-block:6px}.tastatur .dhead{padding-top:8px}
+.tastatur .dfoot{padding-block:6px}.tastatur .dhead{padding-top:8px}.tastatur #dlg:has(#roh:focus) .dfoot{display:none}
 .dfoot .main{flex:1;min-height:52px;font-size:17px}
 #schnell{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#schnell button{flex:none}
 }
@@ -346,7 +346,7 @@ $('zu').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>{if(S
 $('form').onsubmit=async e=>{
  e.preventDefault();if(!db||$('sichern').disabled)return;const b=$('sichern');
  if(zustand!=='aus')return $('fmsg').textContent=zustand==='schreibt'?'Der Text kommt gleich, einen Moment.':'Tippe erst auf „Fertig“.';
- if(form.modus==='g'&&lies('roh')&&form.gelesen!==lies('roh')){$('fuellen').click();$('dlg').scrollTop=0;return $('fmsg').textContent='Dein Text ist jetzt verteilt. Kurz prüfen, dann nochmal speichern.'}
+ if(form.modus==='g'&&lies('roh')&&(form.gelesen!==lies('roh')||Date.now()-(form.frisch||0)<1200)){form.frisch=0;$('fuellen').click();$('dlg').scrollTop=0;return $('fmsg').textContent='Dein Text ist jetzt verteilt. Kurz prüfen, dann nochmal speichern.'}
  if(!lies('name'))return $('fmsg').textContent='Trag noch das Büro ein.';
  if(form.modus==='f'&&finde(lies('name'))&&finde(lies('name')).id!==form.fid)return $('fmsg').textContent='Dieses Büro steht schon auf der Liste.';
  b.disabled=true;$('fmsg').textContent='';
@@ -416,7 +416,7 @@ const ios=/iPhone|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.platfor
 let neuKonto=false;
 function ansicht(){
  const an=!!D.sitzung();$('login').hidden=an;$('app').hidden=!an;$('neu').hidden=!an;
- if(!an){$('hin').hidden=true;for(const d of ['dlg','akte'])if($(d).open)$(d).close();
+ if(!an){$('hin').hidden=true;$('kopf').textContent='Vertrieb';for(const d of ['dlg','akte'])if($(d).open)$(d).close();
   document.querySelectorAll('[data-neu]').forEach(e=>e.hidden=!neuKonto);$('lName').required=$('lCode').required=neuKonto;$('lPass').autocomplete=neuKonto?'new-password':'current-password';
   $('logT').textContent=neuKonto?'Konto anlegen':'Anmelden';$('logB').textContent=neuKonto?'Konto anlegen':'Anmelden';$('logW').textContent=neuKonto?'Ich habe schon ein Konto':'Zum ersten Mal hier? Konto anlegen';
   $('logH').innerHTML=ios&&!appModus?'<p style="margin-top:8px">Leg dir die App zuerst auf den Home-Bildschirm, nur dann kommen Erinnerungen an:</p><ol><li>In Safari auf das Teilen-Symbol tippen.</li><li>„Zum Home-Bildschirm“ wählen.</li><li>Die App dort öffnen und anmelden.</li></ol>':''}
@@ -491,7 +491,12 @@ async function micBereit(){
 }
 const minuten=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,0)}`;
 function tastatur(){ // solange der Schreibdienst fehlt
- $('roh').focus();info('Tippe jetzt auf das Mikrofon unten auf deiner Tastatur und sprich. Danach auf „Felder ausfüllen“.',1)}
+ const r=$('roh');r.focus({preventScroll:true});r.setSelectionRange(r.value.length,r.value.length);$('dlg').scrollTop=0;
+ info(matchMedia('(pointer:coarse)').matches?'Tippe jetzt unten auf der Tastatur auf das Mikrofon und erzähl. Die Felder füllen sich von allein. Kein Mikrofon da? iPhone-Einstellungen, Allgemein, Tastatur, „Diktierfunktion aktivieren“.':'Starte das Diktat deines Computers und erzähl. Die Felder füllen sich von allein.',1)}
+/* Beim Sprechen oder Tippen: kurze Pause genügt, dann füllen sich die Felder */
+let ruhe;const vonAllein=()=>{clearTimeout(ruhe);if($('dlg').open&&form?.modus==='g'&&zustand==='aus'&&lies('roh').length>=15&&form.gelesen!==lies('roh')){form.frisch=Date.now();$('fuellen').click()}};
+$('roh').addEventListener('input',()=>{clearTimeout(ruhe);ruhe=setTimeout(vonAllein,2000)});
+$('roh').addEventListener('blur',()=>setTimeout(vonAllein,0));
 $('aufWeg').onclick=async()=>{await Sprache.verwirf();wartet=null;micBereit()};
 $('mic').onclick=async()=>{
  if(zustand==='nimmt')return Sprache.stopp();
@@ -528,9 +533,11 @@ $('fuellen').onclick=()=>{
  form.gelesen=roh;
  let r;try{r=lesen(roh,{firmen:firmen.map(f=>f.name),team:D.team().map(m=>m.name)})}catch{r={thema:roh}} // zur Not bleibt der ganze Text erhalten
  if(form.gid&&lies('thema')&&!lies('thema').includes(roh))r.thema=lies('thema')+'\n'+roh;
- if(r.name&&!form.gid&&!form.fid&&!lies('name')){setz('name',r.name);$('name').oninput()}
+ if(r.name&&!form.gid&&r.name!==lies('name')&&!form.hand.has('name')&&(!lies('name')||form.autoName===lies('name'))){setz('name',r.name);form.autoName=r.name;$('name').oninput()}
  const felder={art:0,datum:0,person:'Person',funktion:0,thema:0,ergebnis:0,fragen:'Fragen',projekt:'Projekt',status:0,grund:0,schritt:0,faellig:'Termin',telefon:'Telefon',email:'E-Mail',plan:0},da=[];
- for(const k in felder){if(r[k]===undefined||(form.hand.has(k)&&!(form.gid&&k==='thema')))continue;setz(k,r[k]);if(felder[k])da.push(felder[k])}
+ form.auto??={}; // was vorher automatisch erkannt wurde, jetzt aber nicht mehr stimmt, geht zurück
+ for(const k in form.auto)if(r[k]===undefined&&!form.hand.has(k)){setz(k,form.auto[k]);delete form.auto[k]}
+ for(const k in felder){if(r[k]===undefined||(form.hand.has(k)&&!(form.gid&&k==='thema')))continue;if(!(k in form.auto))form.auto[k]=lies(k);setz(k,r[k]);if(felder[k])da.push(felder[k])}
  if(r.dabei&&!form.hand.has('wer'))setz('wer',[...new Set([D.name(ich()),...r.dabei])].filter(Boolean).join(', '));
  if(r.telefon||r.email)$('mehr').open=true;
  form.offen=true;merke();schon();
