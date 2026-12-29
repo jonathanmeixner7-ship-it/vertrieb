@@ -9,7 +9,9 @@ const frei=d=>d.getDay()%6===0||['1.1','6.1','1.5','3.10','1.11','25.12','26.12'
 const werktag=d=>{while(frei(d))d.setDate(d.getDate()+1);return iso(d)};
 const text=roh.replace(/\s+/g,' ').trim(),r={},ab='(?<![\\p{L}\\d])',en='(?![\\p{L}\\d])',R=(s,f='iu')=>new RegExp(ab+'(?:'+s+')'+en,f);
 const schutz=text.replace(/\b(Dr|Str|Nr|ca|z\. ?B|ggf|bzw|Prof|Hr|Fr)\./g,'$1\u0001').replace(/(\d)\.(?=\s*(?:\d|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember))/g,'$1\u0001');
-const saetze=(schutz.match(/[^.!?\n]+[.!?]*/g)||[]).map(s=>s.replace(/\u0001/g,'.').trim()).filter(Boolean);
+/* Diktat ohne Satzzeichen: an typischen Stellen trennen */
+const satzfest=/[.!?]/.test(schutz.slice(0,-1))||schutz.length<60?schutz:schutz.replace(/,?\s+(?:und\s+)?(?=(?:es (?:geht|ging) um|wir (?:melden|sollen|haben|rufen)|ich (?:soll|rufe|melde|gehe|habe)|sie (?:hat|haben|will|wollen|möchte|bespricht|ist)|er (?:hat|will|möchte|bespricht|ist)|ihr projekt|das projekt)(?!\p{L}))/giu,'. ');
+const saetze=(satzfest.match(/[^.!?\n]+[.!?]*/g)||[]).map(s=>s.replace(/\u0001/g,'.').trim()).filter(Boolean);
 /* Büro: bekannte Namen, auch ohne „Architekten“, Umlaute und Zeichen egal */
 const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/&|\+/g,' und ').replace(/[^a-z0-9]+/g,' ').trim();
 const nt=' '+norm(text)+' ',fuell=/^(architekten|architektur|architekt|architects|architekturbuero|partner|gmbh|mbh|ag|co|kg|part|und|studio|buero|wohnbau|immobilien|gruppe|bauwerk|projekt|projektentwicklung|muenchen|von|der|die|das|innenarchitektur|stadtplaner)$/;
@@ -19,6 +21,11 @@ for(const f of firmen){const n=norm(f);let p=nt.includes(' '+n+' ')?100+n.length
  if(!p){const w=eigen(f);if(w.length&&w.every(x=>nt.includes(' '+x+' ')))p=10+w.join('').length;
   else{const w1=w.find(x=>x.length>=5&&nt.includes(' '+x+' ')&&firmen.filter(g=>eigen(g).includes(x)).length===1);if(w1)p=w1.length}}
  if(p>punkte){punkte=p;best=f;gleich=false}else if(p&&p===punkte)gleich=true}
+/* Verhörte Namen: zusammengeschrieben vergleichen, bei langen Namen ein bis zwei Buchstaben Toleranz */
+if(!best){const w=nt.trim().split(' '),abst=(a,b)=>{let v=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let d=v[0];v[0]=i;for(let j=1;j<=b.length;j++){const e=v[j];v[j]=Math.min(v[j]+1,v[j-1]+1,d+(a[i-1]!==b[j-1]));d=e}}return v[b.length]};
+ let weit=9;for(const f of firmen){const voll=norm(f).replace(/ /g,''),kern=eigen(f).join(''),ziele=[...new Set([voll,kern])].filter(x=>x.length>=5);
+  for(const z of ziele)for(let i=0;i<w.length;i++)for(let n=1;n<=4&&i+n<=w.length;n++){const k=w.slice(i,i+n).join('');if(Math.abs(k.length-z.length)>2)continue;const a=abst(k,z);if(a&&(z!==kern||k[0]!==z[0]||a>(z.length>=10?2:1)||(z.length<7&&!/^(bei|beim|von|vom|buero|studio|firma)$/.test(w[i-1]||''))))continue;
+   if(a<weit){weit=a;best=f;gleich=false}else if(a===weit&&best!==f)gleich=true}}}
 if(best&&!gleich)r.name=best;
 else if(!gleich){const m=text.match(/(?<!\p{L})(?:[Bb]eim?|[Vv]on|[Bb]üro)\s+(?:(?:dem|der|den)\s+)?(?:(?:[Bb]üro|[Ff]irma|Architekturbüro|Bauträger)\s+)?((?!Herrn?\b|Frau\b)[A-ZÄÖÜ][\p{L}\d&+-]*(?:\s+(?:und\s+|&\s+|\+\s+)?(?!Herrn?\b|Frau\b)[A-ZÄÖÜ][\p{L}\d&+-]*){0,3})/u);if(m&&!/^(Projekt|Neubau|Angebot|Termin|Gespräch|Büro)$/.test(m[1]))r.name=m[1]}
 /* Person und Funktion */
