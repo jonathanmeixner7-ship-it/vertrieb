@@ -17,7 +17,7 @@ const seite=s=>s?(/^https?:\/\//i.test(s)?s:'https://'+s):'';
 const sauber=s=>String(s??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1');
 /* Zeilen höchstens 75 Bytes lang, Umlaute werden nicht zerschnitten */
 const falte=z=>{const e=new TextEncoder();let r='',n=0;for(const c of z){const l=e.encode(c).length;if(n+l>74){r+='\r\n ';n=1}r+=c;n+=l}return r};
-/* k: id,name,funktion,telefon,mobil,email,firma,zentrale,web,adresse */
+/* k: id,name,funktion,telefon,mobil,email,firma,zentrale,bueroMail,web,adresse */
 function schreibe(k){
  const t=teile(k.name),a=anschrift(k.adresse),z=[],u=(n,w)=>z.push(n+(/[^\x00-\x7f]/.test(w)?';CHARSET=UTF-8':'')+':'+w); // der Zusatz hilft Outlook bei ä, ö, ü
  z.push('BEGIN:VCARD','VERSION:3.0');
@@ -29,6 +29,7 @@ function schreibe(k){
  if(k.telefon)z.push(`TEL;TYPE=${istHandy(k.telefon)?'CELL':'WORK'},VOICE:`+nummer(k.telefon));
  if(k.zentrale&&nummer(k.zentrale)!==nummer(k.telefon))z.push(`TEL;TYPE=WORK,VOICE${k.telefon||!k.name?'':',PREF'}:`+nummer(k.zentrale));
  if(k.email)u('EMAIL;TYPE=INTERNET,WORK',k.email.trim());
+ if(k.bueroMail&&k.bueroMail.toLowerCase()!==(k.email||'').toLowerCase())u('EMAIL;TYPE=INTERNET,WORK',k.bueroMail.trim());
  if(a.strasse||a.ort)u('ADR;TYPE=WORK',['',a.zusatz,a.strasse,a.ort,'',a.plz,'Deutschland'].map(sauber).join(';'));
  if(k.web)u('URL;TYPE=WORK',seite(k.web));
  z.push('CATEGORIES:Frame + Form','UID:ff-'+k.id+(k.haupt?'-'+encodeURIComponent(t.nach.toLowerCase()).replace(/%/g,''):''),'END:VCARD');
@@ -60,8 +61,8 @@ const dekodiere=b=>{const u=new Uint8Array(b);if(u[0]===255&&u[1]===254)return n
 /* Outlook nimmt aus einer Sammel-VCF nur den ersten Kontakt, darum diese Liste */
 function outlook(l){
  const q=v=>'"'+String(v??'').replace(/^[=@]+/,'').replace(/\s*\n\s*/g,', ').replace(/"/g,'""')+'"';
- const r=[['Title','First Name','Last Name','Company','Job Title','Business Street','Business City','Business Postal Code','Business Country/Region','Business Phone','Business Phone 2','Mobile Phone','E-mail Address','Web Page','Categories']];
+ const r=[['Title','First Name','Last Name','Company','Job Title','Business Street','Business City','Business Postal Code','Business Country/Region','Business Phone','Business Phone 2','Mobile Phone','E-mail Address','E-mail 2 Address','Web Page','Categories']];
  for(const k of l){const t=teile(k.name),a=anschrift(k.adresse),h=!k.mobil&&istHandy(k.telefon),fest=h?'':nummer(k.telefon),z=nummer(k.zentrale);
-  r.push([[t.anrede,t.titel].filter(Boolean).join(' '),t.vor,t.nach,k.firma,k.funktion,[a.strasse,a.zusatz].filter(Boolean).join(', '),a.ort,a.plz,a.ort?'Deutschland':'',fest||z,fest&&z!==fest?z:'',nummer(h?k.telefon:k.mobil),k.email,seite(k.web),'Frame + Form'])}
+  r.push([[t.anrede,t.titel].filter(Boolean).join(' '),t.vor,t.nach,k.firma,k.funktion,[a.strasse,a.zusatz].filter(Boolean).join(', '),a.ort,a.plz,a.ort?'Deutschland':'',fest||z,fest&&z!==fest?z:'',nummer(h?k.telefon:k.mobil),k.email||k.bueroMail,k.email&&k.bueroMail!==k.email?k.bueroMail:'',seite(k.web),'Frame + Form'])}
  return '\ufeff'+r.map(x=>x.map(q).join(',')).join('\r\n')+'\r\n'}
 return{teile,gleich,anschrift,nummer,istHandy,seite,schreibe,lies,dekodiere,outlook}})();

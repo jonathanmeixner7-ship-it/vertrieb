@@ -1,5 +1,5 @@
 /* Bei JEDEM Update V hochzählen. Alle Dateien wechseln gemeinsam, nie eine alte mit einer neuen gemischt. */
-const V='ff-4',D=['./','config.js','daten.js','diktat.js','sprache.js','kontakte.js','manifest.webmanifest','schrift.woff2','icon-192.png','apple-touch-icon.png'];
+const V='ff-5',D=['./','config.js','daten.js','diktat.js','sprache.js','kontakte.js','manifest.webmanifest','schrift.woff2','icon-192.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(D.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ff-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

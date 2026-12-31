@@ -235,6 +235,7 @@ footer .ziel span{display:block;font-size:14px;color:var(--meta);line-height:1.3
 <label class="wide">Persönliches<input id="persoenlich" placeholder="z. B. segelt gern, hat einen Hund"><span class="meta">Nur Harmloses, nichts zu Gesundheit, Religion oder Politik.</span></label>
 <label>Art des Büros<input id="typ" list="ltyp"></label>
 <label>Telefon vom Büro, Zentrale<input id="zentrale" type="tel"></label>
+<label class="wide">E-Mail vom Büro, allgemein<input id="bueroMail" type="email" autocapitalize="none" placeholder="z. B. info@…"></label>
 <label class="wide">Adresse<input id="adresse"></label>
 <label class="wide">Website<input id="web" inputmode="url" autocapitalize="none"></label>
 </fieldset></details>
@@ -252,7 +253,7 @@ footer .ziel span{display:block;font-size:14px;color:var(--meta);line-height:1.3
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const STAND={offen:['Noch kein Gespräch',0],nochmal:['Nochmal hin',0],gespraech:['Im Gespräch',1],probe:['Probe läuft',2],angebot:['Angebot raus',3],auftrag:['Auftrag',4],abgesagt:['Kein Bedarf',0]};
-const FF=['name','person','funktion','projekt','status','grund','schritt','faellig','zustaendig','plan','telefon','mobil','email','mailOk','kanal','chef','vertreter','bedarf','bisher','stoert','persoenlich','typ','zentrale','adresse','web'];
+const FF=['name','person','funktion','projekt','status','grund','schritt','faellig','zustaendig','plan','telefon','mobil','email','mailOk','kanal','chef','vertreter','bedarf','bisher','stoert','persoenlich','typ','zentrale','bueroMail','adresse','web'];
 const PF=['funktion','telefon','mobil','email','mailOk']; // gehört zur Person, nicht zum Büro
 const K=window.Karten;
 const GF=['datum','art','wer','thema','ergebnis','fragen'];
@@ -359,8 +360,8 @@ const talk=(t,mitName)=>`<article class="talk">${mitName?`<button class="name" d
 /* Kontakte: der erste steht beim Büro, weitere haben einen eigenen Eintrag */
 const haupt=f=>({id:f.id,haupt:1,name:f.person,...Object.fromEntries(PF.map(k=>[k,f[k]]))});
 const leute=f=>[...(f.person?[haupt(f)]:[]),...kontakte.filter(k=>k.firma===f.id)];
-const mitBuero=(k,f)=>({...k,firma:f.name,zentrale:f.zentrale,web:f.web,adresse:f.adresse});
-const karten=f=>{const l=leute(f);return(l.length?l:f.zentrale||f.telefon||f.email?[haupt(f)]:[]).map(k=>mitBuero(k,f))};
+const mitBuero=(k,f)=>({...k,firma:f.name,zentrale:f.zentrale,bueroMail:f.bueroMail,web:f.web,adresse:f.adresse});
+const karten=f=>{const l=leute(f);return(l.length?l:f.zentrale||f.bueroMail||f.telefon||f.email?[haupt(f)]:[]).map(k=>mitBuero(k,f))};
 const person=(k,f,mitName)=>`<article class="person"><div><button class="name" data-kedit="${esc(k.id)}" data-kf="${esc(f.id)}">${esc(k.name)}</button><div class="meta">${esc([k.haupt&&!mitName&&leute(f).length>1&&'Erster Ansprechpartner',k.funktion].filter(Boolean).join(' · '))}${mitName?`${k.funktion?' · ':''}<button class="link meta" style="min-height:28px" data-akte="${esc(f.id)}">${esc(f.name)}</button>`:''}</div>${k.email?`<div class="meta frei">${esc(k.email)}${k.mailOk?'':' (noch kein Ja, nicht anschreiben)'}</div>`:''}</div><div class="acts">${k.mobil||k.telefon?`<a class="knopf" href="tel:${esc(tel(k.mobil||k.telefon))}">Anrufen</a>`:''}${k.email&&k.mailOk?`<a class="knopf" href="mailto:${esc(encodeURIComponent(k.email).replace('%40','@'))}">E-Mail</a>`:''}<button data-karte="${esc(k.id)}" data-kf="${esc(f.id)}">Visitenkarte</button></div></article>`;
 const LART={gut:'Das kommt gut an',besser:'Das machen wir besser',neu:'Das ist uns aufgefallen'};
 function checkSeite(){const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,bl=(h,s,i,c='')=>`<details class="kapitel ${c}" ${!mobil.matches||h==='Das wollen wir wissen'?'open':''}><summary>${h}</summary><p class="meta">${s}</p>${i}</details>`;
@@ -410,12 +411,13 @@ async function einlesen(dateien){
  let l=[];for(const d of dateien){if(d.size>8e6)continue;try{l.push(...K.lies(K.dekodiere(await d.arrayBuffer())))}catch{}}
  if(!l.length)return toast('Darin ist keine Visitenkarte');
  const norm=s=>String(s||'').toLowerCase().replace(/\b(architekten|architektur|architekturbüro|gmbh|mbb|partgmbb|partner|co|kg)\b/g,'').replace(/[^\p{L}\d]/gu,'');
- const viele=l.length>200;l=l.slice(0,200).map(k=>{const f=firmen.find(f=>k.firma&&norm(f.name).length>2&&norm(f.name)===norm(k.firma))||(k.email&&firmen.find(f=>leute(f).some(x=>x.email?.toLowerCase()===k.email.toLowerCase())));return{...k,ziel:f?.name||k.firma||'',bekannt:!!f}});
+ const viele=l.length>200;l=l.slice(0,200).map(k=>{const f=firmen.find(f=>k.firma&&norm(f.name).length>2&&norm(f.name)===norm(k.firma))||(k.email&&firmen.find(f=>[f.bueroMail,...leute(f).map(x=>x.email)].some(x=>x?.toLowerCase()===k.email.toLowerCase())));return{...k,ziel:f?.name||k.firma||'',bekannt:!!f}});
  klein(l.length===1?'Visitenkarte übernehmen':l.length+' Visitenkarten gefunden',`${viele?'<p class="note">Es sind sehr viele. Gezeigt werden die ersten 200.</p>':''}${l.length>1?'<p class="meta">Übernommen wird nur, was angehakt ist. Alle im Team sehen es dann.</p>':''}<div>${l.map((k,i)=>`<div class="imp"><label class="check"><input type="checkbox" name="an${i}" ${l.length<=5||k.bekannt?'checked':''}><span><b>${esc(k.name||k.firma)}</b><br><span class="meta">${esc([k.funktion,k.mobil||k.telefon,k.email].filter(Boolean).join(' · '))||'Nur der Name'}</span></span></label>${feld('b'+i,k.bekannt?'Büro, steht schon auf der Liste':'Büro, wird neu angelegt, wenn es noch fehlt',k.ziel,'list="lfirmen"')}</div>`).join('')}</div>`,'Übernehmen',w=>{
   const an=l.map((k,i)=>({k,b:w['b'+i],an:w['an'+i]})).filter(x=>x.an);if(!an.length)return'Hak mindestens eine Karte an.';
   const ohne=an.find(x=>!x.b);if(ohne)return`Bei ${ohne.k.name} fehlt noch das Büro.`;
   for(const{k,b}of an){let id=finde(b)?.id;if(!id){const n=db.collection('firmen').doc();n.set({name:b,status:'offen',erstellt:heute()});id=n.id}
-   const f=firma(id),fu={};if(k.adresse&&!f.adresse)fu.adresse=k.adresse;if(k.web&&!f.web)fu.web=k.web;if(!k.name&&k.telefon&&!f.zentrale)fu.zentrale=k.telefon;
+   const f=firma(id),fu={};if(k.adresse&&!f.adresse)fu.adresse=k.adresse;if(k.web&&!f.web)fu.web=k.web;if(!k.name&&k.telefon&&!f.zentrale)fu.zentrale=k.telefon;if(!k.name&&k.email&&!f.bueroMail)fu.bueroMail=k.email;
+   if(k.name&&k.email&&k.email.toLowerCase()===f.bueroMail?.toLowerCase())k.email=''; // info@ gehört dem Büro, nicht der Person
    const da=k.name&&leute(f).find(x=>K.gleich(x.name,k.name)),p=nurP(k);
    if(da){const e=Object.fromEntries(Object.entries(p).filter(([x])=>!da[x]));if(!/\S \S/.test(K.teile(da.name).vor+' x')&&K.teile(k.name).vor)e.name=[K.teile(da.name).anrede,k.name.replace(/^(Herr|Frau) /,'')].filter(Boolean).join(' ');
     if(da.haupt){if(e.name){fu.person=e.name;delete e.name}Object.assign(fu,e)}else if(Object.keys(e).length)db.doc('kontakte/'+da.id).update(e)}
@@ -433,11 +435,11 @@ function akte(id){
  <div><p>${stufe(f.status)}${f.status==='abgesagt'&&f.grund?': '+esc(f.grund):''}</p>
  <p class="${okD(f.faellig)&&tage(f.faellig)<=0?'hot':''}">${okD(f.faellig)?`${wann(f.faellig)}: ${esc(f.schritt||'melden')}${D.name(f.zustaendig)?' ('+esc(D.name(f.zustaendig))+')':''}`:esc(f.schritt)}</p>
  ${f.adresse?`<a class="meta" target="_blank" rel="noopener" href="https://maps.apple.com/?q=${encodeURIComponent(f.adresse+(/\d{5}|München/.test(f.adresse)?'':', München'))}">${esc(f.adresse)}</a>`:''}</div>
- ${f.zentrale?`<a class="tel" href="tel:${esc(tel(f.zentrale))}">${esc(f.zentrale)}, Büro anrufen</a>`:''}<div class="acts"><button class="main" data-talk="${esc(id)}">+ Gespräch eintragen</button><button data-stamm="${esc(id)}">Steckbrief bearbeiten</button></div>
+ ${f.zentrale?`<a class="tel" href="tel:${esc(tel(f.zentrale))}">${esc(f.zentrale)}, Büro anrufen</a>`:''}${f.bueroMail?`<p class="meta frei" style="margin:0 0 12px">${esc(f.bueroMail)}<br>E-Mail vom Büro. Erst fragen, dann schreiben.</p>`:''}<div class="acts"><button class="main" data-talk="${esc(id)}">+ Gespräch eintragen</button><button data-stamm="${esc(id)}">Steckbrief bearbeiten</button></div>
  <section><div class="kopfz"><h3>Kontakte</h3><button class="link" data-kneu="${esc(id)}">+ Kontakt</button></div>${leute(f).map(k=>person(k,f)).join('')||'<p class="meta">Noch kein Ansprechpartner.</p>'}</section>${g.length?'':vor}
  <section><h3>Checkliste: ${gew} von ${PUNKTE.length} bekannt</h3><div class="mass" aria-hidden="true">${PUNKTE.map((p,i)=>`<i class="${i<gew?'on':''}"></i>`).join('')}</div>
  ${fehlt.length?`<p class="meta" style="margin:8px 0">Das fragst du als Nächstes. Tippe drauf, um die Antwort einzutragen.</p><div class="offen">${fehlt.slice(0,4).map(fr).join('')}</div>${fehlt.length>4?`<details class="rest" ${restAuf===id?'open':''}><summary>${fehlt.length-4} weitere</summary><div class="offen">${fehlt.slice(4).map(fr).join('')}</div></details>`:''}`:'<p class="meta">Alles beisammen.</p>'}</section>
- <section><h3>Steckbrief</h3><dl class="facts">${zeilen([['Bester Weg',f.kanal],['Entscheidet',f.chef],['Vertreter',f.vertreter],['Projekt',f.projekt],['Plan',f.plan?'Bekommen':''],['Bedarf',f.bedarf],['Bisher',f.bisher],['Was stört',f.stoert],['Persönliches',f.persoenlich],['Art',f.typ],['Zentrale',f.zentrale],['Website',f.web]])||'<dd class="meta wide">Noch leer.</dd>'}</dl></section>
+ <section><h3>Steckbrief</h3><dl class="facts">${zeilen([['Bester Weg',f.kanal],['Entscheidet',f.chef],['Vertreter',f.vertreter],['Projekt',f.projekt],['Plan',f.plan?'Bekommen':''],['Bedarf',f.bedarf],['Bisher',f.bisher],['Was stört',f.stoert],['Persönliches',f.persoenlich],['Art',f.typ],['Zentrale',f.zentrale],['E-Mail vom Büro',f.bueroMail],['Website',f.web]])||'<dd class="meta wide">Noch leer.</dd>'}</dl></section>
  ${g.length?ges+vor:''}</div>`;
  if(!d.open)d.showModal();d.scrollTop=y;
 }
@@ -566,8 +568,8 @@ $('status').innerHTML=Object.entries(STAND).map(([k,v])=>`<option value="${k}">$
 /* Sicherung */
 $('csv').onclick=()=>{
  const z=v=>{v=v===true?'Ja':v===false?'':String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
- const kf=['name','typ','adresse','zentrale','web','person','funktion','telefon','mobil','email','mailOk','kanal','chef','vertreter','projekt','bedarf','bisher','stoert','persoenlich','plan','status','grund','schritt','faellig'];
- const r=[['Büro','Art','Adresse','Zentrale','Website','Ansprechpartner','Funktion','Telefon','Handy','E-Mail','E-Mail erlaubt','Bester Weg','Wer entscheidet','Vertreter','Projekt','Bedarf','Bisherige Lösung','Was stört','Persönliches','Plan bekommen','Stand','Grund','Nächster Schritt','Wann melden','Weitere Kontakte','Datum','Wie','Dabei','Inhalt','Ergebnis','Fragen','Gesprochen mit']];
+ const kf=['name','typ','adresse','zentrale','bueroMail','web','person','funktion','telefon','mobil','email','mailOk','kanal','chef','vertreter','projekt','bedarf','bisher','stoert','persoenlich','plan','status','grund','schritt','faellig'];
+ const r=[['Büro','Art','Adresse','Zentrale','E-Mail vom Büro','Website','Ansprechpartner','Funktion','Telefon','Handy','E-Mail','E-Mail erlaubt','Bester Weg','Wer entscheidet','Vertreter','Projekt','Bedarf','Bisherige Lösung','Was stört','Persönliches','Plan bekommen','Stand','Grund','Nächster Schritt','Wann melden','Weitere Kontakte','Datum','Wie','Dabei','Inhalt','Ergebnis','Fragen','Gesprochen mit']];
  for(const f of firmen)for(const t of talksVon(f.id).length?talksVon(f.id):[{}])r.push([...kf.map(k=>k==='status'?(STAND[f.status]||STAND.offen)[0]:f[k]),leute(f).filter(k=>!k.haupt).map(k=>[k.name,k.funktion,k.telefon,k.mobil,k.email].filter(Boolean).join(', ')).join(' | '),...GF.map(k=>t[k]),t.person]);
  r.push([],['Gelernt','Das machen wir','Passt zu','Büro oder Tour','Wer','Datum']);for(const x of lehren)r.push([x.text,x.folge,LART[x.art]||LART.neu,firma(x.firma)?.name||x.bezug,x.wer,x.datum]);
  gib('\ufeff'+r.map(x=>x.map(z).join(';')).join('\r\n'),heute().replace(/-/g,'')+'_Vertrieb_Sicherung.csv','text/csv')
