@@ -67,7 +67,16 @@ r.thema=text;
 if(wahl||r.status==='nochmal'){const s=wahl?.s||'';r.schritt=r.status==='nochmal'?'Nochmal vorbeigehen':/vorbei|hingehen|treff/i.test(s)?'Nochmal vorbeigehen':/anruf|ruf|telefon/i.test(s)?'Anrufen und nachfragen':r.status==='probe'?'Gratis-Probe persönlich zeigen':/projekt/i.test(s)?'Zum Projekt melden':'Melden und nachfragen'}
 /* Kontakt */
 const em=text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/);if(em)r.email=em[0].replace(/\.$/,'');
-const te=text.match(/(?<!\d)(?:\+49|0)[\d\s/-]{6,}\d/);if(te)r.telefon=te[0].trim();
+const te=text.match(/(?<!\d)(?:\+49|0)[\d\s/-]{6,}\d/);if(te)r[/^(?:\+49\s?|0)1[567]/.test(te[0])?'mobil':'telefon']=te[0].trim();
+/* Ja zur E-Mail nur bei klarer Aussage, nie bei Frage oder Verneinung */
+if(saetze.some(s=>/(?<!\p{L})(?:darf|dürfen|soll|sollen)\s[^.]{0,50}(?:mail|schicken|schreiben)/iu.test(s)&&!/(?<!\p{L})(?:nicht|nichts|nie|kein\p{L}*|gefragt|ob|erst|vielleicht)(?!\p{L})|\?/iu.test(s)))r.mailOk=true;
+/* Checkliste: wer entscheidet, Bedarf, bisherige Lösung, was stört, Gelerntes */
+const ch=text.match(/(?<!\p{L})((?:Herrn?|Frau)\s+(?:Dr\.\s+)?[A-ZÄÖÜ][\p{L}-]+)\s+entscheidet/u)||text.match(/(?<!\p{L})(?:[Ee]ntscheiden (?:tut|muss)|[Ee]ntscheidet|(?:[Cc]hef(?:in)?|Vorgesetzter?) (?:ist|heißt))\s+((?:Herrn?|Frau)\s+(?:Dr\.\s+)?[A-ZÄÖÜ][\p{L}-]+)/u);if(ch)r.chef=ch[1].replace(/^Herrn/,'Herr');
+const satz=(j,n)=>saetze.filter(s=>j.test(s)&&!(n&&n.test(s))).join(' ');
+r.stoert=satz(/(?<!\p{L})(?:stört|nervt|ärgert|zu teuer|zu langsam|unzufrieden|dauert[^.]{0,25}zu lange?|dauert[^.]{0,15}lange)(?!\p{L})/iu,/stört (?:sie )?nichts|(?:unser|wir)\s[^.]{0,20}zu teuer/i);
+r.bedarf=satz(/(?<!\p{L})(?:brauch(?:t|en)|benötig(?:t|en)|such(?:t|en))(?!\p{L})/iu,/(?<!\p{L})(?:nichts?|kein\p{L}*|wir (?:brauchen|suchen))(?!\p{L})/iu);
+r.bisher=satz(/(?<!\p{L})(?:bisher|inhouse|im Haus|externes? Studio|macht?en? (?:sie|die Bilder|das) (?:selbst|selber|intern))(?!\p{L})/iu,/vorbei|bisher (?:noch )?(?:nicht|kein)/i);
+r.lehre=satz(/(?<!\p{L})(?:gelernt|aufgefallen|merken wir uns|fürs nächste Mal|(?:kam|kommt|kamen) (?:sehr |richtig )?gut an)(?!\p{L})/iu);
 if(R('(?:Grundriss|Pläne|Plan) (?:bekommen|erhalten|mitgenommen|mitgegeben)').test(text))r.plan=true;
 const da=team.filter(n=>R(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(text));if(da.length)r.dabei=da;
 for(const k in r)if(r[k]===''||r[k]==null)delete r[k];

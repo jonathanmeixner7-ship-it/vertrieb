@@ -140,6 +140,28 @@ dialog[open]{animation:hoch .26s cubic-bezier(.2,.8,.2,1)}@keyframes hoch{from{t
 .dfoot .main{flex:1;min-height:52px;font-size:17px}
 #schnell{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#schnell button{flex:none}
 }
+/* Kontakte, Checkliste, Gelernt */
+.kopfz{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.person{border-top:1px solid var(--line);padding-block:14px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
+.person b{font-weight:600;font-size:17px}.person .name{border:0;padding:0;min-height:30px;text-align:left;white-space:normal;font-weight:600;font-size:17px}
+a.knopf{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);color:inherit;text-decoration:none;white-space:nowrap}
+.mass{display:flex;gap:3px;margin:8px 0 4px}.mass i{flex:1;height:8px;background:var(--line)}.mass i.on{background:var(--ink)}
+.offen button{width:100%;display:grid;gap:0;text-align:left;white-space:normal;border:0;border-top:1px solid var(--line);padding:10px 0}
+.offen b{font-weight:600;font-size:14px}
+.lehre{border-top:1px solid var(--line);padding-block:14px}.lehre p:first-child{font-size:17px;font-weight:500;white-space:pre-line}.lehre .folge{margin-top:4px;white-space:pre-line}
+.block{padding-block:28px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:260px 1fr;gap:12px 48px}.block>*{min-width:0}
+.block li{padding-block:10px;border-top:1px solid var(--line)}.block li:first-child{border-top:0;padding-top:0}.block li b{font-weight:600}
+.takt li{display:grid;grid-template-columns:170px 1fr;gap:2px 20px}
+.imp{border-top:1px solid var(--line);padding-block:12px;display:grid;gap:8px}
+.kapitel{border-bottom:1px solid var(--line);padding-block:12px}.kapitel>.meta{max-width:62ch;margin-bottom:12px}.kapitel summary{font-size:19px;min-height:48px}.kapitel li{padding-block:10px;border-top:1px solid var(--line)}.kapitel b{font-weight:600}
+.rest summary{font-size:15px;font-weight:500;border-top:1px solid var(--line)}
+@media(min-width:821px){.kapitel:not(.takt) ul{columns:2;column-gap:48px}.kapitel li{break-inside:avoid}}
+#kl{width:min(620px,100%)}#karteDatei{display:none}
+.band h3{margin-top:26px}.band h3+ul{margin-top:10px}
+.rhythmus{display:flex;gap:4px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer .ziel span{display:block;font-size:14px;color:var(--meta);line-height:1.3}
+@media(max-width:820px){footer .ziel{white-space:normal;padding-block:10px!important}.block{grid-template-columns:1fr}.person{grid-template-columns:1fr}.takt li{grid-template-columns:1fr}#app[data-s=check] .tools{display:none}.werk{display:grid;grid-template-columns:1fr 1fr;width:100%}.werk button{white-space:normal;line-height:1.2;padding:8px}.werk .main,.werk .breit{grid-column:1/-1;min-height:52px}}
+#app[data-s=check] .tools{display:none}
 @media(prefers-reduced-motion:reduce){dialog[open],#mic svg{animation:none!important}}
 </style>
 </head>
@@ -155,15 +177,17 @@ dialog[open]{animation:hoch .26s cubic-bezier(.2,.8,.2,1)}@keyframes hoch{from{t
 <label class="check"><input type="checkbox" id="lZeig">Passwort anzeigen</label><button class="main" id="logB">Anmelden</button><p id="logM" class="hot" role="status"></p></form><button class="link" id="logW">Zum ersten Mal hier? Konto anlegen</button></div></section>
 <div id="app" data-s="heute" hidden><section class="band"><div class="wrap" id="heute"><h2>Wird geladen …</h2></div></section>
 <nav><div class="wrap" role="tablist">
-<button role="tab" class="nurM" data-v="heute"><svg class="nurM" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 2v5M16 2v5"/></svg>Heute</button><button role="tab" data-v="bueros"><svg class="nurM" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h9v18M14 9h5v12M3 21h18M8 7h3M8 11h3M8 15h3"/></svg>Büros</button><button role="tab" data-v="gespraeche"><svg class="nurM" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z"/></svg>Gespräche</button><button role="tab" class="nurD" data-v="gelernt">Fragen &amp; Absagen</button><button role="tab" class="nurM" data-v="mehr"><svg class="nurM" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mehr</button>
+<button role="tab" class="nurM" data-v="heute"><svg class="nurM" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 2v5M16 2v5"/></svg>Heute</button><button role="tab" data-v="bueros"><svg class="nurM" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h9v18M14 9h5v12M3 21h18M8 7h3M8 11h3M8 15h3"/></svg>Büros</button><button role="tab" data-v="gespraeche"><svg class="nurM" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z"/></svg>Gespräche</button><button role="tab" class="nurD" data-v="kontakte">Kontakte</button><button role="tab" class="nurD" data-v="gelernt">Gelernt</button><button role="tab" class="nurD" data-v="check">Checkliste</button><button role="tab" class="nurM" data-v="mehr"><svg class="nurM" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mehr</button>
 </div></nav>
 <main class="wrap">
 <div class="tools"><input id="suche" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Büro, Person oder Projekt suchen" aria-label="Suchen"><div class="chips" id="chips"></div></div>
 <div id="liste"></div>
 </main>
-<footer><div class="wrap"><button class="nurM" data-v="gelernt">Fragen &amp; Absagen ansehen</button><button id="firmaNeu">+ Büro auf die Liste setzen</button><button id="csv">Sicherung für Excel speichern</button><button id="push">Erinnerungen einschalten</button><button id="raus">Abmelden</button><span class="meta" id="stand" role="status"></span></div></footer></div>
+<footer><div class="wrap"><button class="nurM ziel" data-v="kontakte">Kontakte<span>Ansprechpartner, anrufen, aufs Handy und in Outlook</span></button><button class="nurM ziel" data-v="gelernt">Gelernt<span>Was gut ankommt, was wir ändern, Fragen und Absagen</span></button><button class="nurM ziel" data-v="check">Checkliste<span>Was wir fragen und wann wir uns melden</span></button><button id="firmaNeu">+ Büro auf die Liste setzen</button><button id="csv">Sicherung für Excel speichern</button><button id="push">Erinnerungen einschalten</button><button id="raus">Abmelden</button><span class="meta" id="stand" role="status"></span></div></footer></div>
 
 <dialog id="akte" aria-labelledby="akteT"></dialog>
+<dialog id="kl" aria-labelledby="klT"></dialog>
+<input type="file" id="karteDatei" accept=".vcf,text/vcard,text/x-vcard" multiple aria-label="Visitenkarte auswählen">
 
 <dialog id="dlg" aria-labelledby="dlgT"><form id="form" autocomplete="off" novalidate>
 <div class="dhead"><h2 id="dlgT"></h2><button type="button" id="zu">Schließen</button></div>
@@ -178,13 +202,15 @@ dialog[open]{animation:hoch .26s cubic-bezier(.2,.8,.2,1)}@keyframes hoch{from{t
 <p class="note wide" id="schon" hidden></p>
 <label data-g>Datum<input id="datum" type="date"></label>
 <label data-g>Wie<select id="art"><option>Im Büro</option><option>Telefon</option><option>Videocall</option><option>E-Mail</option><option>LinkedIn</option><option>Anderer Ort</option></select></label>
-<label>Ansprechpartner<input id="person" autocapitalize="words"></label>
+<label>Ansprechpartner<input id="person" autocapitalize="words" list="lperson"></label>
 <label>Funktion<input id="funktion" placeholder="z. B. Projektleitung"></label>
+<p class="note wide" id="wer2" hidden></p>
 <label class="wide" data-g>Wer von uns war dabei<input id="wer" list="lteam"></label></fieldset>
 <fieldset data-g><legend>Das Gespräch</legend>
 <label class="wide">Worum ging es?<textarea id="thema"></textarea></label>
 <label class="wide">Was kam dabei raus?<textarea id="ergebnis"></textarea></label>
-<label class="wide">Welche Fragen kamen?<textarea id="fragen" rows="2"></textarea></label></fieldset>
+<label class="wide">Welche Fragen kamen?<textarea id="fragen" rows="2"></textarea></label>
+<label class="wide" data-neuT>Was nehmen wir daraus mit?<textarea id="lehre" rows="2" placeholder="Freiwillig. Ein Satz, der beim nächsten Büro hilft."></textarea><span class="meta">Kommt für alle unter „Gelernt“.</span></label></fieldset>
 <fieldset><legend>Projekt und wie es weitergeht</legend>
 <label class="wide">Projekt<input id="projekt" placeholder="z. B. Neubau mit 8 Wohnungen, Start im Frühjahr"></label>
 <div class="wide"><label for="status">Stand</label><select id="status"></select></div>
@@ -193,38 +219,65 @@ dialog[open]{animation:hoch .26s cubic-bezier(.2,.8,.2,1)}@keyframes hoch{from{t
 <label>Wann melden?<input id="faellig" type="date"></label>
 <label class="wide">Wer meldet sich und wird erinnert?<select id="zustaendig"></select></label>
 <div class="chips wide" id="schnell"><button type="button" data-t="1">Morgen</button><button type="button" data-t="7">In 1 Woche</button><button type="button" data-t="14">In 2 Wochen</button><button type="button" data-t="21">In 3 Wochen</button><button type="button" data-t="28">In 4 Wochen</button></div>
+<div class="note wide rhythmus" id="rhy" hidden><span id="rhyT"></span><button type="button" class="link" id="rhyB"></button></div>
 <label class="check wide"><input type="checkbox" id="plan">Plan oder Grundriss bekommen (dann gibt es die Gratis-Probe)</label></fieldset>
-<details id="mehr"><summary>Steckbrief: Telefon, Bedarf, Persönliches</summary><fieldset>
-<label>Telefon<input id="telefon" type="tel"></label>
-<label>E-Mail<input id="email" type="email"></label>
+<details id="mehr"><summary><span id="mehrT">Steckbrief</span></summary><fieldset>
+<label>Telefon, direkt<input id="telefon" type="tel"></label>
+<label>Handy<input id="mobil" type="tel"></label>
+<label class="wide">E-Mail<input id="email" type="email" autocapitalize="none"></label>
 <label class="check wide"><input type="checkbox" id="mailOk">Hat Ja gesagt: Wir dürfen eine E-Mail schicken</label>
-<label>Vorgesetzter<input id="chef"></label>
+<label class="wide">Wie am liebsten melden?<input id="kanal" list="lkanal" placeholder="z. B. Anruf am Vormittag"></label>
+<label>Vorgesetzter, wer entscheidet<input id="chef"></label>
 <label>Vertreter<input id="vertreter"></label>
 <label class="wide">Was brauchen sie, und wann?<textarea id="bedarf" rows="2"></textarea></label>
-<label class="wide">Was stört sie heute?<textarea id="stoert" rows="2"></textarea></label>
+<label class="wide">Wer macht ihre Bilder und Pläne bisher?<input id="bisher" placeholder="z. B. selbst im Büro, Studio in Wien"></label>
+<label class="wide">Was stört sie daran?<textarea id="stoert" rows="2"></textarea></label>
 <label class="wide">Persönliches<input id="persoenlich" placeholder="z. B. segelt gern, hat einen Hund"><span class="meta">Nur Harmloses, nichts zu Gesundheit, Religion oder Politik.</span></label>
 <label>Art des Büros<input id="typ" list="ltyp"></label>
-<label>Adresse<input id="adresse"></label>
+<label>Telefon vom Büro, Zentrale<input id="zentrale" type="tel"></label>
+<label class="wide">Adresse<input id="adresse"></label>
+<label class="wide">Website<input id="web" inputmode="url" autocapitalize="none"></label>
 </fieldset></details>
 </div>
 <div class="dfoot"><button class="main" id="sichern">Speichern</button><button type="button" id="weg" hidden>Löschen</button><span id="fmsg" class="hot" role="status"></span></div>
 </form>
-<datalist id="lfirmen"></datalist><datalist id="lteam"></datalist>
+<datalist id="lfirmen"></datalist><datalist id="lperson"></datalist><datalist id="lkanal"><option>Anruf<option>Handy, auch WhatsApp<option>E-Mail<option>LinkedIn<option>Kurz vorbeikommen</datalist><datalist id="lteam"></datalist>
 <datalist id="ltyp"><option>Architekturbüro<option>Bauträger<option>Makler<option>Möbelmarke</datalist>
 <datalist id="lschritt"><option>Anrufen und nachfragen<option>Auf LinkedIn vernetzen<option>Gratis-Probe persönlich zeigen<option>Fragen, ob das Angebot gelesen ist<option>Zum nächsten Projekt melden<option>Nochmal vorbeigehen<option>Plan intern weitergeben</datalist>
 </dialog>
 <div id="toast" role="status" popover="manual"></div>
 
-<script src="config.js"></script><script src="daten.js"></script><script src="diktat.js"></script><script src="sprache.js"></script>
+<script src="config.js"></script><script src="daten.js"></script><script src="diktat.js"></script><script src="kontakte.js"></script><script src="sprache.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const STAND={offen:['Noch kein Gespräch',0],nochmal:['Nochmal hin',0],gespraech:['Im Gespräch',1],probe:['Probe läuft',2],angebot:['Angebot raus',3],auftrag:['Auftrag',4],abgesagt:['Kein Bedarf',0]};
-const FF=['name','person','funktion','projekt','status','grund','schritt','faellig','zustaendig','plan','telefon','email','mailOk','chef','vertreter','bedarf','stoert','persoenlich','typ','adresse'];
+const FF=['name','person','funktion','projekt','status','grund','schritt','faellig','zustaendig','plan','telefon','mobil','email','mailOk','kanal','chef','vertreter','bedarf','bisher','stoert','persoenlich','typ','zentrale','adresse','web'];
+const PF=['funktion','telefon','mobil','email','mailOk']; // gehört zur Person, nicht zum Büro
+const K=window.Karten;
 const GF=['datum','art','wer','thema','ergebnis','fragen'];
+/* Unser Rhythmus: wie viele Tage nach dem letzten Kontakt */
+const TAKT={nochmal:[7,'in 1 Woche','Nochmal vorbeigehen'],gespraech:[14,'in 2 Wochen','Anrufen und nachfragen'],probe:[5,'in 5 Tagen','Gratis-Probe persönlich zeigen'],angebot:[10,'in 10 Tagen','Fragen, ob das Angebot gelesen ist'],auftrag:[42,'in 6 Wochen','Fragen, wie es läuft und was als Nächstes kommt']};
+/* Checkliste: Feld, Überschrift, Frage an den Kunden, bekannt? */
+const PUNKTE=[
+['person','Ansprechpartner','Wer ist bei Ihnen für Projekte und Bilder zuständig?'],
+['funktion','Funktion','Was ist Ihre Aufgabe hier im Büro?'],
+['telefon','Telefon','Unter welcher Nummer erreiche ich Sie direkt?',f=>f.telefon||f.mobil],
+['email','E-Mail und Erlaubnis','Darf ich Ihnen Beispiele per E-Mail schicken?',f=>f.email&&f.mailOk],
+['kanal','Bester Weg','Wie melde ich mich am besten: Anruf, E-Mail oder kurz vorbeikommen?'],
+['chef','Wer entscheidet','Wer entscheidet bei Ihnen über so etwas mit?'],
+['vertreter','Vertretung','An wen wende ich mich, wenn Sie nicht da sind?'],
+['projekt','Nächste Projekte','Welche Projekte haben Sie gerade in Planung, und wann geht es los?'],
+['bedarf','Bedarf','Was brauchen Sie dafür, und bis wann?'],
+['bisher','Bisherige Lösung','Wie machen Sie die Bilder bisher? Im Haus oder mit einem Studio?'],
+['stoert','Was stört','Was stört Sie daran: Dauer, Preis, Qualität oder Abstimmung?'],
+['persoenlich','Persönliches','Nicht abfragen, nur merken, was von selbst zur Sprache kommt.'],
+['faellig','Nächster Kontakt','Wann darf ich mich wieder bei Ihnen melden?',f=>okD(f.faellig)]];
+const WICHTIG=['person','projekt','bedarf','faellig','telefon','chef','email','bisher','stoert','funktion','kanal','vertreter','persoenlich'];
+const weiss=(p,f)=>!!(p[3]?p[3](f):f[p[0]]);
 const NEU=['schritt','faellig','zustaendig'];
 const D=window.Daten,ich=()=>D.ich(),mein=f=>!f.zustaendig||f.zustaendig===ich();
-let db=null,firmen=[],talks=[],bereit={f:0,g:0},view=matchMedia('(max-width:820px)').matches?'heute':'bueros',filter='alle',filterGewaehlt=false,offenAkte=null,form=null,basis={},dl=null;
+let db=null,firmen=[],talks=[],kontakte=[],lehren=[],bereit={f:0,g:0},view=matchMedia('(max-width:820px)').matches?'heute':'bueros',filter='alle',filterGewaehlt=false,offenAkte=null,form=null,basis={},dl=null;
 
 /* Datum */
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-');
@@ -244,18 +297,20 @@ function toast(t){const e=$('toast');e.textContent=t;try{e.showPopover()}catch{}
 
 /* Anzeige */
 const mobil=matchMedia('(max-width:820px)');mobil.onchange=()=>zeichne();
-const KOPF={heute:'Heute',bueros:'Büros',gespraeche:'Gespräche',gelernt:'Fragen & Absagen',mehr:'Mehr'};
+const KOPF={heute:'Heute',bueros:'Büros',gespraeche:'Gespräche',gelernt:'Gelernt',kontakte:'Kontakte',check:'Checkliste',mehr:'Mehr'};
 function zeichne(){
  if(!(bereit.f&&bereit.g))return;
  if(!mobil.matches&&['heute','mehr'].includes(view))view='bueros';
  $('app').dataset.s=view;$('kopf').textContent=mobil.matches?KOPF[view]:'Vertrieb';const chipX=$('chips').scrollLeft;
  const dran=firmen.filter(f=>okD(f.faellig)&&f.status!=='abgesagt').sort((a,b)=>a.faellig.localeCompare(b.faellig));
  const jetzt=dran.filter(f=>tage(f.faellig)<=0),bald=dran.filter(f=>tage(f.faellig)>0&&tage(f.faellig)<=7);
+ const ohne=firmen.filter(f=>TAKT[f.status]&&!okD(f.faellig));
  const zeig=[...jetzt,...bald].sort((a,b)=>mein(b)-mein(a)||a.faellig.localeCompare(b.faellig)),nMein=jetzt.filter(mein).length;
  $('heute').innerHTML=`<h2>${nMein?`${nMein===1?'Ein Büro wartet':nMein+' Büros warten'} auf dich`:'Für dich ist heute nichts fällig'}</h2>`+
  (zeig.length?`<ul>${zeig.map(f=>`<li><span class="${tage(f.faellig)<=0?'hot':'meta'}">${wann(f.faellig)}</span><div><button class="name" data-akte="${esc(f.id)}">${esc(f.name)}</button><div class="meta">${esc([!mein(f)&&D.name(f.zustaendig)+' meldet sich',f.schritt,f.person].filter(Boolean).join(' · '))}</div>${f.telefon?`<a class="tel" href="tel:${esc(tel(f.telefon))}">${esc(f.telefon)} anrufen</a>`:''}</div><div class="acts"><button data-erl="${esc(f.id)}">Ergebnis eintragen</button><button data-spaeter="${esc(f.id)}">1 Woche später</button></div></li>`).join('')}</ul>`:
- `<p class="meta" style="margin-top:8px">${talks.length?(dran.length?`Als Nächstes: ${esc(dran[0].name)} am ${dat(dran[0].faellig,'short')}.`:'Es ist kein Termin eingetragen.'):`Fang mit deinen Touren an: ${firmen.filter(f=>/^Tour/.test(f.tour||'')).length} Büros haben noch kein Ergebnis. Tippe unter „Büros“ eins an und trag ein, was dabei herauskam.`}</p>`);
- document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===(mobil.matches&&view==='gelernt'?'mehr':view)));
+ `<p class="meta" style="margin-top:8px">${talks.length?(dran.length?`Als Nächstes: ${esc(dran[0].name)} am ${dat(dran[0].faellig,'short')}.`:'Es ist kein Termin eingetragen.'):`Fang mit deinen Touren an: ${firmen.filter(f=>/^Tour/.test(f.tour||'')).length} Büros haben noch kein Ergebnis. Tippe unter „Büros“ eins an und trag ein, was dabei herauskam.`}</p>`)+
+ (ohne.length?`<h3>${ohne.length===1?'Ein Kontakt hat':ohne.length+' Kontakte haben'} keinen nächsten Termin</h3><ul>${ohne.slice(0,5).map(f=>`<li><span class="hot">${(STAND[f.status]||STAND.offen)[0]}</span><div><button class="name" data-akte="${esc(f.id)}">${esc(f.name)}</button><div class="meta">${esc([talksVon(f.id)[0]&&'zuletzt '+dat(talksVon(f.id)[0].datum,'short'),f.person].filter(Boolean).join(' · '))}</div></div><div class="acts"><button data-takt="${esc(f.id)}">${TAKT[f.status][1][0].toUpperCase()+TAKT[f.status][1].slice(1)} melden</button></div></li>`).join('')}</ul>`:'');
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===(mobil.matches&&['gelernt','kontakte','check'].includes(view)?'mehr':view)));
  const q=view==='heute'?'':$('suche').value.trim().toLowerCase();
  const passt=o=>!q||Object.values(o).join(' ').toLowerCase().includes(q);
  const rang=f=>['Heiß','Warm','Kalt'].indexOf(f.prio)+3*!f.prio;
@@ -269,7 +324,7 @@ function zeichne(){
   for(const k in STAND)tests[k]=f=>(f.status||'offen')===k;
   const n=k=>firmen.filter(tests[k]).length;
   $('chips').innerHTML=[['aktiv','Schon gesprochen'],['alle','Alle'],...Object.entries(STAND).map(([k,v])=>[k,v[0]])].filter(([k])=>k==='alle'||n(k)||k===filter).map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l} ${n(k)}</button>`).join('');
-  const l=firmen.filter(tests[filter]).filter(f=>passt(f)||talksVon(f.id).some(passt)).sort((a,b)=>zuletzt(b).localeCompare(zuletzt(a))||(b.tour||'').localeCompare(a.tour||'')||rang(a)-rang(b)||a.name.localeCompare(b.name,'de'));
+  const l=firmen.filter(tests[filter]).filter(f=>passt(f)||talksVon(f.id).some(passt)||leute(f).some(passt)).sort((a,b)=>zuletzt(b).localeCompare(zuletzt(a))||(b.tour||'').localeCompare(a.tour||'')||rang(a)-rang(b)||a.name.localeCompare(b.name,'de'));
   $('liste').innerHTML=l.length?`<div class="cols head" aria-hidden="true"><span>Büro</span><span>Letztes Gespräch</span><span>Projekt</span><span>Nächster Schritt</span><span>Stand</span></div>`+l.map(f=>{const t=talksVon(f.id)[0];
    return `<button class="row cols" data-akte="${esc(f.id)}"><span><b>${esc(f.name)}</b><span class="meta">${esc(f.person||[f.typ,f.prio].filter(Boolean).join(' · '))}</span></span><span class="c2">${t?`<span class="meta">${dat(t.datum,'short')} · ${esc(t.art)}</span><span class="clip">${esc(f.status==='abgesagt'&&f.grund||t.ergebnis||t.thema)}</span>`:f.tour?`<span class="meta">${esc(f.tour)}${/^Tour/.test(f.tour)?', Ergebnis fehlt noch':''}</span>`:''}</span><span class="c3 clip">${esc(f.projekt)}</span><span class="c4">${okD(f.faellig)?`<span class="${tage(f.faellig)<=0?'hot':''}">${wann(f.faellig)}</span><br>`:!fertig(f)?'<span class="hot">Kein Termin</span><br>':''}<span class="meta">${esc([f.schritt,okD(f.faellig)&&D.name(f.zustaendig)].filter(Boolean).join(' · '))}</span></span><span class="c5">${stufe(f.status)}</span></button>`}).join('')
    :leer(q?'Nichts gefunden':'Hier ist noch nichts',q?'Prüf die Schreibweise oder wähl oben „Alle“.':'Setz ein Büro auf die Liste oder trag direkt ein Gespräch ein.');
@@ -277,10 +332,20 @@ function zeichne(){
   const tg={};talks.filter(t=>passt(t)||passt(firma(t.firma)||{})).forEach(t=>(tg[t.datum]??=[]).push(t));
   const k=Object.keys(tg).sort().reverse();
   $('liste').innerHTML=k.length?k.map(d=>`<section class="day"><h3>${dat(d,'long')}</h3><div>${tg[d].map(t=>talk(t,1)).join('')}</div></section>`).join(''):leer(q?'Nichts gefunden':'Noch kein Gespräch eingetragen','Jedes Gespräch steht hier unter dem Tag, an dem es war.');
+ },kontakte(){
+  const l=firmen.flatMap(f=>leute(f).map(k=>({...k,f}))).filter(k=>passt({a:k.name,b:k.funktion,c:k.telefon,d:k.mobil,e:k.email,g:k.f.name})).sort((a,b)=>K.teile(a.name).nach.localeCompare(K.teile(b.name).nach,'de')),da=firmen.some(f=>karten(f).length);
+  $('liste').innerHTML=`<div class="acts werk" style="margin-bottom:20px"><button class="main" data-kneu="">+ Kontakt</button><button data-lesen class="breit">Visitenkarte einlesen</button></div>`+
+  (l.length?l.map(k=>person(k,k.f,1)).join(''):leer(q?'Nichts gefunden':'Noch kein Ansprechpartner',q?'Prüf die Schreibweise.':'Sobald du ein Gespräch mit Namen einträgst, steht die Person hier. Du kannst auch Visitenkarten vom Handy oder aus Outlook einlesen.'))+
+  (da&&!q?`<section class="block" style="border-top:2px solid var(--ink);margin-top:24px"><div><h3>Alle Kontakte mitnehmen</h3><p class="meta">Nur Name, Büro, Nummern, E-Mail und Adresse. Notizen bleiben hier.</p></div><ul><li><b>Handy, Mac oder Google</b><br><span class="meta">Eine Datei mit allen Visitenkarten. Öffnen und zu den Kontakten hinzufügen.</span><div style="margin-top:8px"><button data-alle="vcf">Visitenkarten speichern (.vcf)</button></div></li><li><b>Outlook am Computer</b><br><span class="meta">Outlook liest aus einer Sammeldatei nur die erste Karte. Nimm dort diese Liste und wähle „Kontakte importieren“.</span><div style="margin-top:8px"><button data-alle="csv">Liste für Outlook speichern (.csv)</button></div></li></ul></section>`:'');
+ },check(){if(!$('liste').querySelector('.kapitel'))$('liste').innerHTML=checkSeite();
  },gelernt(){
+  const le=lehren.filter(x=>passt({...x,n:firma(x.firma)?.name})),grp=Object.entries(LART).map(([k,n])=>[n,le.filter(x=>(LART[x.art]?x.art:'neu')===k)]).filter(x=>x[1].length);
+  const war=firmen.filter(f=>talksVon(f.id).length).length;
+  const kopf=`<div class="acts werk" style="margin-bottom:12px"><button class="main" data-lneu>+ Erkenntnis festhalten</button></div><p class="meta">${lehren.length} ${lehren.length===1?'Erkenntnis':'Erkenntnisse'} · ${talks.length} ${talks.length===1?'Gespräch':'Gespräche'} in ${war} ${war===1?'Büro':'Büros'} · ${firmen.filter(f=>f.status==='auftrag').length} Aufträge</p>`+
+  (grp.length?grp.map(([n,l])=>`<section class="block"><h3>${n}</h3><div>${l.map(x=>`<article class="lehre"><p>${esc(x.text)}</p>${x.folge?`<p class="folge"><b>Das machen wir:</b> ${esc(x.folge)}</p>`:''}<p class="meta">${esc([firma(x.firma)?.name||x.bezug,x.wer,dat(x.datum)].filter(Boolean).join(' · '))}</p><button class="link meta" data-ledit="${esc(x.id)}">Bearbeiten</button></article>`).join('')}</div></section>`).join(''):leer(q?'Nichts gefunden':'Noch nichts festgehalten','Was ist euch auf der Tour aufgefallen? Ein Satz reicht.'));
   const fr=talks.filter(t=>t.fragen&&passt(t)),ab=firmen.filter(f=>f.status==='abgesagt'&&passt(f));
   const li=(id,txt)=>`<li><div style="white-space:pre-line">${esc(txt)}</div><button class="link meta" data-akte="${esc(id)}">${esc(firma(id)?.name)}</button></li>`;
-  $('liste').innerHTML=`<div class="two"><section><h3>Diese Fragen kamen</h3>${fr.length?`<ul>${fr.map(t=>li(t.firma,t.fragen)).join('')}</ul>`:'<p class="meta">Sobald du Fragen einträgst, sammeln sie sich hier. So bist du beim nächsten Büro besser vorbereitet.</p>'}</section><section><h3>Daran ist es gescheitert</h3>${ab.length?`<ul>${ab.map(f=>li(f.id,f.grund||'Kein Grund eingetragen')).join('')}</ul>`:'<p class="meta">Bisher keine Absage eingetragen.</p>'}</section></div>`;
+  $('liste').innerHTML=kopf+`<div class="two"><section><h3>Diese Fragen kamen</h3>${fr.length?`<ul>${fr.map(t=>li(t.firma,t.fragen)).join('')}</ul>`:'<p class="meta">Sobald du Fragen einträgst, sammeln sie sich hier. So bist du beim nächsten Büro besser vorbereitet.</p>'}</section><section><h3>Daran ist es gescheitert</h3>${ab.length?`<ul>${ab.map(f=>li(f.id,f.grund||'Kein Grund eingetragen')).join('')}</ul>`:'<p class="meta">Bisher keine Absage eingetragen.</p>'}</section></div>`;
  }})[view]();
  $('chips').scrollLeft=chipX;
  $('lfirmen').innerHTML=firmen.map(f=>`<option value="${esc(f.name)}">`).join('');
@@ -291,23 +356,102 @@ const firma=id=>firmen.find(f=>f.id===id);
 const zeilen=a=>a.filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
 const talk=(t,mitName)=>`<article class="talk">${mitName?`<button class="name" data-akte="${esc(t.firma)}">${esc(firma(t.firma)?.name)}</button>`:`<h3>${dat(t.datum,'long')}</h3>`}<p class="meta">${esc([t.art,t.person&&'mit '+t.person,t.wer&&'dabei: '+t.wer].filter(Boolean).join(' · '))}</p><dl>${zeilen([['Inhalt',t.thema],['Ergebnis',t.ergebnis],['Projekt',t.projekt],['Fragen',t.fragen]])}</dl><button class="link meta" data-edit="${esc(t.id)}">Gespräch bearbeiten</button></article>`;
 
+/* Kontakte: der erste steht beim Büro, weitere haben einen eigenen Eintrag */
+const haupt=f=>({id:f.id,haupt:1,name:f.person,...Object.fromEntries(PF.map(k=>[k,f[k]]))});
+const leute=f=>[...(f.person?[haupt(f)]:[]),...kontakte.filter(k=>k.firma===f.id)];
+const mitBuero=(k,f)=>({...k,firma:f.name,zentrale:f.zentrale,web:f.web,adresse:f.adresse});
+const karten=f=>{const l=leute(f);return(l.length?l:f.zentrale||f.telefon||f.email?[haupt(f)]:[]).map(k=>mitBuero(k,f))};
+const person=(k,f,mitName)=>`<article class="person"><div><button class="name" data-kedit="${esc(k.id)}" data-kf="${esc(f.id)}">${esc(k.name)}</button><div class="meta">${esc([k.haupt&&!mitName&&leute(f).length>1&&'Erster Ansprechpartner',k.funktion].filter(Boolean).join(' · '))}${mitName?`${k.funktion?' · ':''}<button class="link meta" style="min-height:28px" data-akte="${esc(f.id)}">${esc(f.name)}</button>`:''}</div>${k.email?`<div class="meta frei">${esc(k.email)}${k.mailOk?'':' (noch kein Ja, nicht anschreiben)'}</div>`:''}</div><div class="acts">${k.mobil||k.telefon?`<a class="knopf" href="tel:${esc(tel(k.mobil||k.telefon))}">Anrufen</a>`:''}${k.email&&k.mailOk?`<a class="knopf" href="mailto:${esc(encodeURIComponent(k.email).replace('%40','@'))}">E-Mail</a>`:''}<button data-karte="${esc(k.id)}" data-kf="${esc(f.id)}">Visitenkarte</button></div></article>`;
+const LART={gut:'Das kommt gut an',besser:'Das machen wir besser',neu:'Das ist uns aufgefallen'};
+function checkSeite(){const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,bl=(h,s,i,c='')=>`<details class="kapitel ${c}" ${!mobil.matches||h==='Das wollen wir wissen'?'open':''}><summary>${h}</summary><p class="meta">${s}</p>${i}</details>`;
+ return bl('Vor dem Besuch','Zwei Minuten reichen.',li(['Büro hier öffnen: War schon jemand da? Welche Fragen sind noch offen?','Unter „Gelernt“ kurz nachlesen, was zuletzt gut ankam.','3D-Druck, Flyer und Beispiele auf dem Handy dabeihaben.']))+
+ bl('Das wollen wir wissen','Nicht abfragen wie ein Formular. Zuhören und das Wichtigste mitnehmen, der Rest kommt beim nächsten Mal. In jedem Büro siehst du, was noch fehlt.',li(PUNKTE.map(p=>`<b>${p[1]}</b><br>${p[0]==='persoenlich'?p[2]:'„'+p[2]+'“'}`)))+
+ bl('Direkt danach','Solange du noch vor der Tür stehst.',li(['Auf das Plus tippen und erzählen. Die App verteilt es auf die Felder.','Visitenkarte bekommen? Nummer und E-Mail gleich eintragen.','Immer einen Termin zum Melden setzen. Ohne Termin geht der Kontakt verloren.']))+
+ bl('In Kontakt bleiben','Viele Aufträge kommen erst beim zweiten oder dritten Kontakt. Die App schlägt dir den Termin vor und erinnert dich.',`<ul>${[['Am nächsten Tag','Auf LinkedIn vernetzen, mit einem persönlichen Satz.'],['Nach 1 bis 2 Tagen','Beispiele per E-Mail schicken, aber nur mit einem Ja.'],['Nach 5 Tagen','Gibt es eine Gratis-Probe: persönlich vorbeibringen und zeigen.'],['Nach 10 Tagen','Ist ein Angebot raus: anrufen und fragen, ob es Fragen gibt.'],['Nach 2 Wochen','Nach einem Gespräch ohne Ergebnis: anrufen und nach dem Projekt fragen.'],['Nach 6 Wochen','Bei Kunden mit Auftrag: Wie läuft es? Was kommt als Nächstes? Wen sollten wir noch kennen?'],['Bei einer Absage','Grund eintragen und freundlich bleiben. Nur wieder melden, wenn es so ausgemacht ist.']].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`,'takt')}
+/* Datei teilen (Handy) oder speichern (Computer) */
+function gib(inhalt,name,typ){const datei=new File([inhalt],name,{type:typ});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[datei]}))return navigator.share({files:[datei]}).catch(()=>{});
+ const a=document.createElement('a');a.href=URL.createObjectURL(datei);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);toast('Gespeichert: '+name)}
+const dname=s=>String(s).replace(/[^\p{L}\d]+/gu,'_').replace(/^_|_$/g,'').slice(0,50)||'Kontakt';
+function gibAlle(art){const l=firmen.flatMap(karten),tag=heute().replace(/-/g,'');
+ art==='csv'?gib(K.outlook(l),tag+'_Kontakte_Outlook.csv','text/csv'):gib(l.map(K.schreibe).join(''),tag+'_Kontakte.vcf','text/vcard')}
+/* Kleines Fenster für Kontakte, Erkenntnisse und eingelesene Karten */
+function klein(titel,innen,knopf,tu,weg){const d=$('kl');
+ d.innerHTML=`<form novalidate autocomplete="off"><div class="dhead"><h2 id="klT">${titel}</h2><button type="button" data-klzu>Schließen</button></div><div class="dbody">${innen}</div><div class="dfoot"><button class="main">${knopf}</button>${weg?'<button type="button" data-klweg>Löschen</button>':''}<span class="hot" role="status"></span></div></form>`;
+ const f=d.querySelector('form'),m=f.querySelector('.dfoot [role=status]');let ge=false;f.oninput=()=>ge=true;
+ f.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();e.target.blur()}};
+ f.onsubmit=e=>{e.preventDefault();const w={};f.querySelectorAll('[name]').forEach(x=>w[x.name]=x.type==='checkbox'?x.checked:x.value.trim());const x=tu(w);if(x){m.textContent=x;return}ge=false;d.close()};
+ const zu=f.querySelector('[data-klzu]');zu.onclick=()=>{if(ge&&zu.textContent==='Schließen'){zu.textContent='Ohne Speichern schließen';return}d.close()};
+ d.oncancel=e=>{if(ge){e.preventDefault();zu.click()}};
+ const w=f.querySelector('[data-klweg]');if(w)w.onclick=()=>{if(w.textContent==='Löschen'){w.textContent='Wirklich löschen?';return}weg();d.close()};
+ if(!d.open)d.showModal();d.scrollTop=0}
+const feld=(n,l,v,x='')=>`<label ${/wide/.test(x)?'class="wide"':''}>${l}<input name="${n}" value="${esc(v)}" ${x.replace('wide','')}></label>`;
+function kontakt(fid,kid){
+ const f=fid&&firma(fid),k=(f&&leute(f).find(x=>x.id===kid))||{},neu=!kid;
+ klein(neu?'Neuer Kontakt':'Kontakt',`<fieldset>${f?`<p class="wide meta">${esc(f.name)}</p>`:feld('buero','Büro','','list="lfirmen" class="wide" wide')}${feld('name','Name',k.name,'autocapitalize="words" placeholder="z. B. Frau Anna Berger" wide')}${feld('funktion','Funktion',k.funktion,'wide')}${feld('telefon','Telefon, direkt',k.telefon,'type="tel"')}${feld('mobil','Handy',k.mobil,'type="tel"')}${feld('email','E-Mail',k.email,'type="email" autocapitalize="none" wide')}<label class="check wide"><input type="checkbox" name="mailOk" ${k.mailOk?'checked':''}>Hat Ja gesagt: Wir dürfen eine E-Mail schicken</label>${f&&!neu&&!k.haupt?'<label class="check wide"><input type="checkbox" name="erster">Ab jetzt unser erster Ansprechpartner</label>':''}</fieldset>`,'Speichern',w=>{
+  if(!f&&!w.buero)return'Trag noch das Büro ein.';if(!w.name)return'Trag noch den Namen ein.';
+  const erster=w.erster;delete w.erster;let id=f?.id;const b=w.buero;delete w.buero;
+  if(!id){id=finde(b)?.id;if(!id){const n=db.collection('firmen').doc();n.set({name:b,status:'offen',erstellt:heute()});id=n.id}}
+  const g=firma(id),da=neu&&leute(g).find(x=>K.gleich(x.name,w.name));if(da)return`${da.name} steht dort schon.`;
+  if(w.mailOk&&!k.mailOk)w.mailOkAm=heute();
+  const {name,...rest}=w;
+  if(k.haupt||(neu&&!g.person))db.doc('firmen/'+id).update({person:name,...rest});
+  else if(erster){const h=haupt(g);db.doc('firmen/'+id).update({person:name,...leerP(),...rest});g.person?db.doc('kontakte/'+k.id).update({name:h.name,...leerP(),...nurP(h),mailOkAm:g.mailOkAm||''}):db.doc('kontakte/'+k.id).delete()}
+  else neu?db.collection('kontakte').add({firma:id,...w,erstellt:Date.now()}):db.doc('kontakte/'+k.id).update(w);
+  toast('Gespeichert')},
+ neu?null:()=>{k.haupt?db.doc('firmen/'+fid).update({person:'',...leerP(),mailOkAm:''}):db.doc('kontakte/'+k.id).delete();toast('Gelöscht')})}
+const leerP=()=>({funktion:'',telefon:'',mobil:'',email:'',mailOk:false}),nurP=k=>Object.fromEntries(PF.filter(x=>k[x]).map(x=>[x,k[x]]));
+function lehreForm(id){const x=lehren.find(l=>l.id===id)||{};
+ klein(id?'Erkenntnis bearbeiten':'Was haben wir gelernt?',`<fieldset><label class="wide">Was ist dir aufgefallen?<textarea name="text" rows="3" placeholder="Ein Satz reicht. Du kannst ihn auch über das Mikrofon der Tastatur sprechen.">${esc(x.text)}</textarea></label><label class="wide">Was machen wir daraus?<textarea name="folge" rows="2" placeholder="Freiwillig, z. B.: Beim nächsten Mal zuerst den 3D-Druck zeigen.">${esc(x.folge)}</textarea></label><label class="wide">Passt zu<select name="art">${Object.entries(LART).map(([k,n])=>`<option value="${k}" ${(x.art||'neu')===k?'selected':''}>${n}</option>`).join('')}</select></label>${feld('bezug','Büro oder Tour (freiwillig)',firma(x.firma)?.name||x.bezug,'list="lbezug" wide')}</fieldset><datalist id="lbezug">${[...new Set(firmen.map(f=>f.tour).filter(t=>/^Tour/.test(t||'')))].sort().reverse().concat(firmen.map(f=>f.name)).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`,'Speichern',w=>{
+  if(!w.text)return'Schreib noch einen Satz dazu.';w.firma=finde(w.bezug)?.id||'';
+  id?db.doc('gelernt/'+id).update(w):db.collection('gelernt').add({...w,wer:D.name(ich()),datum:heute(),erstellt:Date.now()});toast(navigator.onLine?'Gespeichert, alle im Team sehen es':'Auf dem Gerät gespeichert, wird bei Empfang gesendet')},id&&(()=>{db.doc('gelernt/'+id).delete();toast('Gelöscht')}))}
+/* Visitenkarten einlesen: erst zeigen, dann übernehmen */
+async function einlesen(dateien){
+ let l=[];for(const d of dateien){if(d.size>8e6)continue;try{l.push(...K.lies(K.dekodiere(await d.arrayBuffer())))}catch{}}
+ if(!l.length)return toast('Darin ist keine Visitenkarte');
+ const norm=s=>String(s||'').toLowerCase().replace(/\b(architekten|architektur|architekturbüro|gmbh|mbb|partgmbb|partner|co|kg)\b/g,'').replace(/[^\p{L}\d]/gu,'');
+ const viele=l.length>200;l=l.slice(0,200).map(k=>{const f=firmen.find(f=>k.firma&&norm(f.name).length>2&&norm(f.name)===norm(k.firma))||(k.email&&firmen.find(f=>leute(f).some(x=>x.email?.toLowerCase()===k.email.toLowerCase())));return{...k,ziel:f?.name||k.firma||'',bekannt:!!f}});
+ klein(l.length===1?'Visitenkarte übernehmen':l.length+' Visitenkarten gefunden',`${viele?'<p class="note">Es sind sehr viele. Gezeigt werden die ersten 200.</p>':''}${l.length>1?'<p class="meta">Übernommen wird nur, was angehakt ist. Alle im Team sehen es dann.</p>':''}<div>${l.map((k,i)=>`<div class="imp"><label class="check"><input type="checkbox" name="an${i}" ${l.length<=5||k.bekannt?'checked':''}><span><b>${esc(k.name||k.firma)}</b><br><span class="meta">${esc([k.funktion,k.mobil||k.telefon,k.email].filter(Boolean).join(' · '))||'Nur der Name'}</span></span></label>${feld('b'+i,k.bekannt?'Büro, steht schon auf der Liste':'Büro, wird neu angelegt, wenn es noch fehlt',k.ziel,'list="lfirmen"')}</div>`).join('')}</div>`,'Übernehmen',w=>{
+  const an=l.map((k,i)=>({k,b:w['b'+i],an:w['an'+i]})).filter(x=>x.an);if(!an.length)return'Hak mindestens eine Karte an.';
+  const ohne=an.find(x=>!x.b);if(ohne)return`Bei ${ohne.k.name} fehlt noch das Büro.`;
+  for(const{k,b}of an){let id=finde(b)?.id;if(!id){const n=db.collection('firmen').doc();n.set({name:b,status:'offen',erstellt:heute()});id=n.id}
+   const f=firma(id),fu={};if(k.adresse&&!f.adresse)fu.adresse=k.adresse;if(k.web&&!f.web)fu.web=k.web;if(!k.name&&k.telefon&&!f.zentrale)fu.zentrale=k.telefon;
+   const da=k.name&&leute(f).find(x=>K.gleich(x.name,k.name)),p=nurP(k);
+   if(da){const e=Object.fromEntries(Object.entries(p).filter(([x])=>!da[x]));if(!/\S \S/.test(K.teile(da.name).vor+' x')&&K.teile(k.name).vor)e.name=[K.teile(da.name).anrede,k.name.replace(/^(Herr|Frau) /,'')].filter(Boolean).join(' ');
+    if(da.haupt){if(e.name){fu.person=e.name;delete e.name}Object.assign(fu,e)}else if(Object.keys(e).length)db.doc('kontakte/'+da.id).update(e)}
+   else if(k.name){f.person?db.collection('kontakte').add({firma:id,name:k.name,...p,erstellt:Date.now()}):Object.assign(fu,{person:k.name,...p})}
+   if(Object.keys(fu).length)db.doc('firmen/'+id).update(fu)}
+  toast(an.length===1?'Kontakt übernommen':an.length+' Kontakte übernommen')})}
+$('karteDatei').onchange=async e=>{const l=[...e.target.files];e.target.value='';if(l.length)await einlesen(l)};
+
 function akte(id){
  const f=firma(id),d=$('akte');if(!f){offenAkte=null;d.close();return}
+ const fr=p=>`<button data-frage="${p[0]}" data-kf="${esc(id)}"><b>${p[1]}</b><span>${p[0]==='persoenlich'?p[2]:'„'+p[2]+'“'}</span></button>`,restAuf=d.querySelector('.rest')?.open?offenAkte:null,fehlt=[...PUNKTE].sort((a,b)=>WICHTIG.indexOf(a[0])-WICHTIG.indexOf(b[0])).filter(p=>!weiss(p,f)),gew=PUNKTE.length-fehlt.length;
  offenAkte=id;const y=d.scrollTop,g=talksVon(id);
  const vor=`${f.vorab?`<section><h3>Vorbereitung</h3><dl class="facts">${zeilen([['Tour',f.tour],['Einschätzung',f.prio],['Fokus',f.fokus],['Gut zu wissen',f.vorab],['Einstieg',f.einstieg]])}</dl></section>`:''}`,ges=`<section><h3>${g.length?`${g.length} ${g.length===1?'Gespräch':'Gespräche'}`:'Noch kein Gespräch'}</h3>${g.map(t=>talk(t)).join('')}</section>`;
  d.innerHTML=`<div class="dhead"><h2 id="akteT">${esc(f.name)}</h2><button data-zu>Schließen</button></div><div class="dbody">
  <div><p>${stufe(f.status)}${f.status==='abgesagt'&&f.grund?': '+esc(f.grund):''}</p>
  <p class="${okD(f.faellig)&&tage(f.faellig)<=0?'hot':''}">${okD(f.faellig)?`${wann(f.faellig)}: ${esc(f.schritt||'melden')}${D.name(f.zustaendig)?' ('+esc(D.name(f.zustaendig))+')':''}`:esc(f.schritt)}</p>
  ${f.adresse?`<a class="meta" target="_blank" rel="noopener" href="https://maps.apple.com/?q=${encodeURIComponent(f.adresse+(/\d{5}|München/.test(f.adresse)?'':', München'))}">${esc(f.adresse)}</a>`:''}</div>
- ${f.telefon?`<a class="tel" href="tel:${esc(tel(f.telefon))}">${esc(f.telefon)} anrufen</a>`:''}<div class="acts"><button class="main" data-talk="${esc(id)}">+ Gespräch eintragen</button><button data-stamm="${esc(id)}">Steckbrief bearbeiten</button></div>
- <section><h3>Steckbrief</h3><dl class="facts">${zeilen([['Ansprechpartner',[f.person,f.funktion].filter(Boolean).join(', ')],['Telefon',f.telefon],['E-Mail',f.email&&f.email+(f.mailOk?' (Ja zur E-Mail'+(okD(f.mailOkAm)?' am '+dat(f.mailOkAm):'')+')':' (noch kein Ja, nicht anschreiben)')],['Vorgesetzter',f.chef],['Vertreter',f.vertreter],['Projekt',f.projekt],['Plan',f.plan?'Bekommen':''],['Bedarf',f.bedarf],['Was stört',f.stoert],['Persönliches',f.persoenlich],['Art',f.typ]])||'<dd class="meta wide">Noch leer.</dd>'}</dl></section>
- ${g.length?ges+vor:vor+ges}</div>`;
+ ${f.zentrale?`<a class="tel" href="tel:${esc(tel(f.zentrale))}">${esc(f.zentrale)}, Büro anrufen</a>`:''}<div class="acts"><button class="main" data-talk="${esc(id)}">+ Gespräch eintragen</button><button data-stamm="${esc(id)}">Steckbrief bearbeiten</button></div>
+ <section><div class="kopfz"><h3>Kontakte</h3><button class="link" data-kneu="${esc(id)}">+ Kontakt</button></div>${leute(f).map(k=>person(k,f)).join('')||'<p class="meta">Noch kein Ansprechpartner.</p>'}</section>${g.length?'':vor}
+ <section><h3>Checkliste: ${gew} von ${PUNKTE.length} bekannt</h3><div class="mass" aria-hidden="true">${PUNKTE.map((p,i)=>`<i class="${i<gew?'on':''}"></i>`).join('')}</div>
+ ${fehlt.length?`<p class="meta" style="margin:8px 0">Das fragst du als Nächstes. Tippe drauf, um die Antwort einzutragen.</p><div class="offen">${fehlt.slice(0,4).map(fr).join('')}</div>${fehlt.length>4?`<details class="rest" ${restAuf===id?'open':''}><summary>${fehlt.length-4} weitere</summary><div class="offen">${fehlt.slice(4).map(fr).join('')}</div></details>`:''}`:'<p class="meta">Alles beisammen.</p>'}</section>
+ <section><h3>Steckbrief</h3><dl class="facts">${zeilen([['Bester Weg',f.kanal],['Entscheidet',f.chef],['Vertreter',f.vertreter],['Projekt',f.projekt],['Plan',f.plan?'Bekommen':''],['Bedarf',f.bedarf],['Bisher',f.bisher],['Was stört',f.stoert],['Persönliches',f.persoenlich],['Art',f.typ],['Zentrale',f.zentrale],['Website',f.web]])||'<dd class="meta wide">Noch leer.</dd>'}</dl></section>
+ ${g.length?ges+vor:''}</div>`;
  if(!d.open)d.showModal();d.scrollTop=y;
 }
 
 /* Formular */
 const lies=i=>$(i).type==='checkbox'?$(i).checked:$(i).value.trim();
 const setz=(i,v)=>{$(i).type==='checkbox'?$(i).checked=!!v:$(i).value=v??''};
+/* Mit wem war das Gespräch? Eine zweite Person ersetzt die erste nicht, sie kommt dazu */
+function werIst(){const f=form.fid&&firma(form.fid),n=lies('person');if(form.modus!=='g'||!f||!f.person||!n||K.gleich(n,f.person))return null;return leute(f).find(k=>!k.haupt&&K.gleich(k.name,n))||{neu:1}}
+function personDa(){
+ const f=form.fid&&firma(form.fid),z=werIst(),q=z?(z.neu?{}:z):f||{};
+ for(const k of PF){const v=q[k]??(k==='mailOk'?false:'');if(lies(k)===(basis[k]??(k==='mailOk'?false:'')))setz(k,v);basis[k]=v}
+ $('wer2').hidden=!z;if(z)$('wer2').textContent=z.neu?`Kommt als weiterer Kontakt dazu. ${f.person} bleibt erster Ansprechpartner.`:'Diesen Kontakt kennen wir schon.';
+}
 const finde=n=>firmen.find(f=>f.name.trim().toLowerCase()===n.trim().toLowerCase());
 function ladeFirma(f){ // füllt nur Felder, die nicht selbst geändert wurden
  form.fid=f?.id||null;
@@ -318,7 +462,7 @@ function ladeFirma(f){ // füllt nur Felder, die nicht selbst geändert wurden
   if(k==='status'){v=f?.status||'offen';if(form.modus==='g'&&['offen','nochmal'].includes(v))v='gespraech'}
   if(lies(k)===(basis[k]??(typeof v==='boolean'?false:'')))setz(k,v);
   basis[k]=v}
- schon();
+ personDa();schon();
 }
 function teamWahl(){const w=$('zustaendig').value,t=D.team().filter(m=>m.aktiv||m.id===w);$('zustaendig').innerHTML=t.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.id===ich()?' (du)':''}</option>`).join('');if(t.some(m=>m.id===w))$('zustaendig').value=w;$('lteam').innerHTML=t.map(m=>`<option value="${esc(m.name)}">`).join('')}
 function schon(){
@@ -328,20 +472,28 @@ function schon(){
  if(neu)$('schon').textContent='Neues Büro. Es kommt beim Speichern auf deine Liste.';
  if(g.length)$('schon').textContent=`Hier war schon jemand: ${g[0].wer||'wir'} am ${dat(g[0].datum)}, Stand „${(STAND[f.status]||STAND.offen)[0]}“.`;
  $('grundL').hidden=$('status').value!=='abgesagt';
+ $('lperson').innerHTML=(f?leute(f):[]).map(k=>`<option value="${esc(k.name)}">`).join('');
+ const t=TAKT[$('status').value];$('rhy').hidden=!t||!!lies('faellig')||(form.modus==='f'&&!form.fid);if(t){$('rhyT').textContent='Noch kein Termin zum Melden.';$('rhyB').textContent=t[1][0].toUpperCase()+t[1].slice(1)+' erinnern'}
+ const w=Object.fromEntries(PUNKTE.map(p=>[p[0],lies(p[0])]));w.mailOk=lies('mailOk');w.mobil=lies('mobil');$('mehrT').textContent=`Steckbrief und Checkliste, ${PUNKTE.filter(p=>weiss(p,w)).length} von ${PUNKTE.length} bekannt`;
 }
-function oeffne(modus,{fid,gid,art}={}){
+function oeffne(modus,{fid,gid,art,feldId}={}){
  const t=gid&&talks.find(x=>x.id===gid);if(t)fid=t.firma;
  teamWahl();$('form').reset();form={modus,fid:null,gid:gid||null,hand:new Set()};basis={status:'offen',zustaendig:$('zustaendig').value};setz('status','offen');
  $('form').querySelectorAll('[data-g]').forEach(e=>e.hidden=modus!=='g');
  $('dlgT').textContent=gid?'Gespräch bearbeiten':modus==='g'?'Neues Gespräch':fid?'Steckbrief bearbeiten':'Neues Büro';
  $('mehr').open=modus==='f';$('weg').hidden=!(gid||(modus==='f'&&fid));$('weg').textContent='Löschen';$('fmsg').textContent='';
  const f=fid&&firma(fid);if(f)setz('name',f.name);ladeFirma(f);$('name').readOnly=!!gid;
+ $('form').querySelectorAll('[data-neuT]').forEach(e=>e.hidden=!!gid);
+ if(t){setz('person',t.person);setz('projekt',t.projekt);basis.projekt=lies('projekt');personDa();schon()}
  if(modus==='g'){GF.forEach(k=>setz(k,t?.[k]));if(!t){setz('datum',heute());setz('art',art||'Im Büro');setz('wer',D.name(ich()))}}
  holeEntwurf(modus,fid,gid);if(modus==='g')micBereit();offenAkte=null;$('akte').close();$('dlg').showModal();$('dlg').scrollTop=0;
+ if(feldId){$(feldId).scrollIntoView({block:'center'});$(feldId).focus({preventScroll:true})}
 }
 $('name').oninput=()=>{const f=finde($('name').value);if((f?.id||null)!==form.fid&&form.modus==='g')ladeFirma(f);else schon()};
-$('status').onchange=schon;
-$('schnell').onclick=e=>{const t=e.target.dataset.t;if(t){setz('faellig',plus(+t));form.hand.add('faellig');form.offen=true;merke()}};
+$('person').addEventListener('input',()=>{personDa();schon()});
+$('status').onchange=schon;$('faellig').addEventListener('input',schon);$('mehr').addEventListener('change',schon);
+$('rhyB').onclick=()=>{const t=TAKT[$('status').value];setz('faellig',plus(t[0]));if(!lies('schritt'))setz('schritt',t[2]);form.hand.add('faellig');form.offen=true;merke();schon()};
+$('schnell').onclick=e=>{const t=e.target.dataset.t;if(t){setz('faellig',plus(+t));form.hand.add('faellig');form.offen=true;merke();schon()}};
 $('zu').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>{if(Sprache.aktiv())Sprache.stopp();nachladen()});
 $('form').onsubmit=async e=>{
  e.preventDefault();if(!db||$('sichern').disabled)return;const b=$('sichern');
@@ -351,31 +503,33 @@ $('form').onsubmit=async e=>{
  if(form.modus==='f'&&finde(lies('name'))&&finde(lies('name')).id!==form.fid)return $('fmsg').textContent='Dieses Büro steht schon auf der Liste.';
  b.disabled=true;$('fmsg').textContent='';
  try{
-  const p={};for(const k of FF)if(k==='name'&&form.fid&&form.modus==='g')continue;else if(!form.fid||lies(k)!==basis[k]||NEU.includes(k)||k==='status')p[k]=lies(k);
-  if(p.mailOk)p.mailOkAm=heute();
+  const p={},kp={},z=werIst();for(const k of FF)if(k==='name'&&form.fid&&form.modus==='g')continue;else if(z&&(k==='person'||PF.includes(k))){if(k!=='person'&&(z.neu?lies(k):lies(k)!==basis[k]))kp[k]=lies(k)}else if(!form.fid||lies(k)!==basis[k]||NEU.includes(k)||k==='status')p[k]=lies(k);
+  if(p.mailOk)p.mailOkAm=heute();if(kp.mailOk)kp.mailOkAm=heute();
   const ref=form.fid?db.doc('firmen/'+form.fid):db.collection('firmen').doc();
   form.fid?await ref.update(p):await ref.set({...p,erstellt:heute()});
   form.fid=ref.id;
+  if(z?.neu)await db.collection('kontakte').add({firma:ref.id,name:lies('person'),...kp,erstellt:Date.now()});else if(z&&Object.keys(kp).length)await db.doc('kontakte/'+z.id).update(kp);
   if(form.modus==='g'){const t={firma:ref.id,person:lies('person'),projekt:lies('projekt')};GF.forEach(k=>t[k]=lies(k));t.datum||=heute();
-   form.gid?await db.doc('gespraeche/'+form.gid).update(t):await db.collection('gespraeche').add({...t,erstellt:Date.now()})}
+   form.gid?await db.doc('gespraeche/'+form.gid).update(t):await db.collection('gespraeche').add({...t,erstellt:Date.now()});
+   if(!form.gid&&lies('lehre'))await db.collection('gelernt').add({text:lies('lehre'),folge:'',art:/gut an(?!\p{L})/iu.test(lies('lehre'))?'gut':'neu',firma:ref.id,bezug:'',wer:D.name(ich()),datum:t.datum,erstellt:Date.now()})}
   vergiss();$('dlg').close();if(mobil.matches&&form.modus==='g'){view='heute';zeichne();scrollTo(0,0)}toast(navigator.onLine?'Gespeichert':'Auf dem Gerät gespeichert, wird bei Empfang gesendet');
  }catch(x){$('fmsg').textContent='Nicht gespeichert. Der Speicher auf diesem Gerät ist voll.'}
  b.disabled=false;
 };
 $('weg').onclick=async()=>{
  const b=$('weg');if(b.textContent==='Löschen'){b.textContent=form.gid?'Gespräch wirklich löschen?':'Büro mit allen Gesprächen löschen?';return}
- try{if(form.gid)await db.doc('gespraeche/'+form.gid).delete();else{for(const t of talksVon(form.fid))await db.doc('gespraeche/'+t.id).delete();await db.doc('firmen/'+form.fid).delete()}
+ try{if(form.gid)await db.doc('gespraeche/'+form.gid).delete();else{for(const t of talksVon(form.fid))await db.doc('gespraeche/'+t.id).delete();for(const k of kontakte.filter(k=>k.firma===form.fid))await db.doc('kontakte/'+k.id).delete();await db.doc('firmen/'+form.fid).delete()}
  vergiss();$('dlg').close();toast('Gelöscht')}catch{$('fmsg').textContent='Löschen hat nicht geklappt. Versuch es nochmal.'}
 };
 
 /* Angefangene Einträge gehen nicht verloren */
-const ALLE=[...new Set([...FF,...GF,'roh'])],SK='ff-vertrieb-entwurf';
+const ALLE=[...new Set([...FF,...GF,'roh','lehre'])],SK='ff-vertrieb-entwurf';
 const merke=()=>{if(!form?.offen)return;try{localStorage.setItem(SK,JSON.stringify({modus:form.modus,fid:form.fid,gid:form.gid,basis,hand:[...form.hand],gelesen:form.gelesen,w:Object.fromEntries(ALLE.map(k=>[k,lies(k)]))}))}catch{}};
 const vergiss=()=>{if(form)form.offen=false;try{localStorage.removeItem(SK)}catch{}};
 const entwurf=()=>{try{return JSON.parse(localStorage.getItem(SK))}catch{return null}};
 function holeEntwurf(modus,fid,gid){
  const e=entwurf();if(!e||e.modus!==modus||(e.gid||null)!==(gid||null)||(fid&&e.fid!==fid)||(modus==='f'&&(e.fid||null)!==(fid||null)))return;
- form.fid=e.fid;basis=e.basis;form.hand=new Set(e.hand||[]);form.gelesen=e.gelesen;for(const k of ALLE)setz(k,e.w[k]);form.offen=true;schon();
+ form.fid=e.fid;basis=e.basis;form.hand=new Set(e.hand||[]);form.gelesen=e.gelesen;for(const k of ALLE)setz(k,e.w[k]);form.offen=true;$('wer2').hidden=!werIst();schon();
  $('fmsg').innerHTML='Dein angefangener Eintrag ist wieder da. <button type="button" class="link" id="leeren">Neu anfangen</button>';
  $('leeren').onclick=()=>{vergiss();oeffne(modus,{fid,gid})};
 }
@@ -386,7 +540,16 @@ $('form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('i
 /* Klicks */
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.akte)akte(d.akte);
+ if(d.akte){if($('kl').open)$('kl').close();akte(d.akte)}
+ else if('kedit'in d)kontakt(d.kf,d.kedit);
+ else if('kneu'in d)kontakt(d.kneu);
+ else if(d.karte){const f=firma(d.kf),k=leute(f).find(x=>x.id===d.karte);if(k)gib(K.schreibe(mitBuero(k,f)),dname(k.name+' '+f.name)+'.vcf','text/vcard')}
+ else if(d.alle)gibAlle(d.alle);
+ else if('lesen'in d)$('karteDatei').click();
+ else if('lneu'in d)lehreForm();
+ else if(d.ledit)lehreForm(d.ledit);
+ else if(d.frage)oeffne('f',{fid:d.kf,feldId:d.frage});
+ else if(d.takt){const f=firma(d.takt),t=TAKT[f.status];await db.doc('firmen/'+f.id).update({faellig:plus(t[0]),schritt:f.schritt||t[2],zustaendig:f.zustaendig||ich()});toast('Erinnerung am '+dat(plus(t[0]),'short'))}
  else if(d.edit)oeffne('g',{gid:d.edit});
  else if(d.talk)oeffne('g',{fid:d.talk});
  else if(d.stamm)oeffne('f',{fid:d.stamm});
@@ -401,14 +564,13 @@ $('neu').onclick=()=>oeffne('g');$('firmaNeu').onclick=()=>oeffne('f');$('suche'
 $('status').innerHTML=Object.entries(STAND).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 
 /* Sicherung */
-$('csv').onclick=async()=>{
+$('csv').onclick=()=>{
  const z=v=>{v=v===true?'Ja':v===false?'':String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
- const kf=['name','typ','adresse','person','funktion','telefon','email','mailOk','chef','vertreter','projekt','bedarf','stoert','persoenlich','plan','status','grund','schritt','faellig'];
- const r=[['Büro','Art','Adresse','Ansprechpartner','Funktion','Telefon','E-Mail','E-Mail erlaubt','Vorgesetzter','Vertreter','Projekt','Bedarf','Was stört','Persönliches','Plan bekommen','Stand','Grund','Nächster Schritt','Wann melden','Datum','Wie','Dabei','Inhalt','Ergebnis','Fragen']];
- for(const f of firmen)for(const t of talksVon(f.id).length?talksVon(f.id):[{}])r.push([...kf.map(k=>k==='status'?(STAND[f.status]||STAND.offen)[0]:f[k]),...GF.map(k=>t[k])]);
- const datei=new File(['\ufeff'+r.map(x=>x.map(z).join(';')).join('\r\n')],`${heute().replace(/-/g,'')}_Vertrieb_Sicherung.csv`,{type:'text/csv'});
- if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[datei]}))return navigator.share({files:[datei]}).catch(()=>{});
- const a=document.createElement('a');a.href=URL.createObjectURL(datei);a.download=datei.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)
+ const kf=['name','typ','adresse','zentrale','web','person','funktion','telefon','mobil','email','mailOk','kanal','chef','vertreter','projekt','bedarf','bisher','stoert','persoenlich','plan','status','grund','schritt','faellig'];
+ const r=[['Büro','Art','Adresse','Zentrale','Website','Ansprechpartner','Funktion','Telefon','Handy','E-Mail','E-Mail erlaubt','Bester Weg','Wer entscheidet','Vertreter','Projekt','Bedarf','Bisherige Lösung','Was stört','Persönliches','Plan bekommen','Stand','Grund','Nächster Schritt','Wann melden','Weitere Kontakte','Datum','Wie','Dabei','Inhalt','Ergebnis','Fragen','Gesprochen mit']];
+ for(const f of firmen)for(const t of talksVon(f.id).length?talksVon(f.id):[{}])r.push([...kf.map(k=>k==='status'?(STAND[f.status]||STAND.offen)[0]:f[k]),leute(f).filter(k=>!k.haupt).map(k=>[k.name,k.funktion,k.telefon,k.mobil,k.email].filter(Boolean).join(', ')).join(' | '),...GF.map(k=>t[k]),t.person]);
+ r.push([],['Gelernt','Das machen wir','Passt zu','Büro oder Tour','Wer','Datum']);for(const x of lehren)r.push([x.text,x.folge,LART[x.art]||LART.neu,firma(x.firma)?.name||x.bezug,x.wer,x.datum]);
+ gib('\ufeff'+r.map(x=>x.map(z).join(';')).join('\r\n'),heute().replace(/-/g,'')+'_Vertrieb_Sicherung.csv','text/csv')
 };
 
 /* Verbindung */
@@ -416,7 +578,7 @@ const ios=/iPhone|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.platfor
 let neuKonto=false;
 function ansicht(){
  const an=!!D.sitzung();$('login').hidden=an;$('app').hidden=!an;$('neu').hidden=!an;
- if(!an){$('hin').hidden=true;$('kopf').textContent='Vertrieb';for(const d of ['dlg','akte'])if($(d).open)$(d).close();
+ if(!an){$('hin').hidden=true;$('kopf').textContent='Vertrieb';for(const d of ['dlg','akte','kl'])if($(d).open)$(d).close();
   document.querySelectorAll('[data-neu]').forEach(e=>e.hidden=!neuKonto);$('lName').required=$('lCode').required=neuKonto;$('lPass').autocomplete=neuKonto?'new-password':'current-password';
   $('logT').textContent=neuKonto?'Konto anlegen':'Anmelden';$('logB').textContent=neuKonto?'Konto anlegen':'Anmelden';$('logW').textContent=neuKonto?'Ich habe schon ein Konto':'Zum ersten Mal hier? Konto anlegen';
   $('logH').innerHTML=ios&&!appModus?'<p style="margin-top:8px">Leg dir die App zuerst auf den Home-Bildschirm, nur dann kommen Erinnerungen an:</p><ol><li>In Safari auf das Teilen-Symbol tippen.</li><li>„Zum Home-Bildschirm“ wählen.</li><li>Die App dort öffnen und anmelden.</li></ol>':''}
@@ -459,7 +621,7 @@ function los(){
   const s=heute()+D.ich()+JSON.stringify(l)+JSON.stringify(D.team());if(s===zuletztGezeigt){lage();return}zuletztGezeigt=s;
   const teil=a=>l.filter(x=>x.art===a).map(x=>({...x.daten,id:x.id}));
   firmen=teil('firmen').map(f=>({...f,name:f.name||'Ohne Namen'}));talks=teil('gespraeche').sort((a,b)=>(b.datum||'').localeCompare(a.datum||'')||(b.erstellt||0)-(a.erstellt||0));
-  bereit={f:1,g:1};teamWahl();
+  kontakte=teil('kontakte');lehren=teil('gelernt').sort((a,b)=>(b.datum||'').localeCompare(a.datum||'')||(b.erstellt||0)-(a.erstellt||0));bereit={f:1,g:1};teamWahl();
   if($('dlg').open&&form&&!lies('wer')&&form.modus==='g'&&!form.gid)setz('wer',D.name(ich()));
   zeichne();lage();if(ziel&&firma(ziel)){const z=ziel;ziel=null;if(!$('dlg').open)akte(z)}});
 }
@@ -467,13 +629,13 @@ setInterval(()=>document.visibilityState==='visible'&&D.sitzung()&&D.abgleich(),
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{});nachladen();if(D.sitzung()){D.abgleich();D.diktatPruefen();D.pushPflegen()}});
 addEventListener('online',()=>D.sitzung()&&D.abgleich());
 /* Neue Fassung: still laden, sobald niemand mitten im Eintragen ist */
-let neueFassung=false;const nachladen=()=>{if(neueFassung&&!$('dlg').open&&!$('akte').open&&zustand==='aus'&&!$('lPass').value)location.reload()};
+let neueFassung=false;const nachladen=()=>{if(neueFassung&&!$('dlg').open&&!$('akte').open&&!$('kl').open&&zustand==='aus'&&!$('lPass').value)location.reload()};
 /* Zwei-Finger-Zoom und Verschieben abstellen */
 for(const e of['gesturestart','gesturechange'])document.addEventListener(e,x=>x.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 /* Formular passt sich an, wenn die Tastatur aufgeht */
 const vv=window.visualViewport;if(vv){const s=document.documentElement;const pass=()=>{if(vv.scale>1.01)return;s.style.setProperty('--vh',vv.height+'px');s.style.setProperty('--vt',Math.max(0,vv.offsetTop)+'px');s.classList.toggle('tastatur',innerHeight-vv.height>120)};
- vv.addEventListener('resize',()=>{pass();const a=document.activeElement;if($('dlg').open&&a?.matches?.('input,textarea,select'))setTimeout(()=>a.scrollIntoView({block:'nearest'}),60)});vv.addEventListener('scroll',pass);pass()}
+ vv.addEventListener('resize',()=>{pass();const a=document.activeElement;if((($('dlg').open)||$('kl').open)&&a?.matches?.('input,textarea,select'))setTimeout(()=>a.scrollIntoView({block:'nearest'}),60)});vv.addEventListener('scroll',pass);pass()}
 if('serviceWorker'in navigator){const hatte=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hatte){neueFassung=true;nachladen()}});navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{const z=e.data?.url&&new URL(e.data.url).searchParams.get('buero');if(z){if(firma(z)&&!$('dlg').open)akte(z);else ziel=z}})}
 navigator.storage?.persist?.();
 
@@ -534,12 +696,12 @@ $('fuellen').onclick=()=>{
  let r;try{r=lesen(roh,{firmen:firmen.map(f=>f.name),team:D.team().map(m=>m.name)})}catch{r={thema:roh}} // zur Not bleibt der ganze Text erhalten
  if(form.gid&&lies('thema')&&!lies('thema').includes(roh))r.thema=lies('thema')+'\n'+roh;
  if(r.name&&!form.gid&&r.name!==lies('name')&&!form.hand.has('name')&&(!lies('name')||form.autoName===lies('name'))){setz('name',r.name);form.autoName=r.name;$('name').oninput()}
- const felder={art:0,datum:0,person:'Person',funktion:0,thema:0,ergebnis:0,fragen:'Fragen',projekt:'Projekt',status:0,grund:0,schritt:0,faellig:'Termin',telefon:'Telefon',email:'E-Mail',plan:0},da=[];
+ const felder={art:0,datum:0,person:'Person',funktion:0,thema:0,ergebnis:0,fragen:'Fragen',projekt:'Projekt',status:0,grund:0,schritt:0,faellig:'Termin',telefon:'Telefon',mobil:'Handy',email:'E-Mail',mailOk:0,plan:0,chef:'wer entscheidet',bedarf:'Bedarf',bisher:'bisherige Lösung',stoert:'was stört',lehre:0},da=[];
  form.auto??={}; // was vorher automatisch erkannt wurde, jetzt aber nicht mehr stimmt, geht zurück
- for(const k in form.auto)if(r[k]===undefined&&!form.hand.has(k)){setz(k,form.auto[k]);delete form.auto[k]}
- for(const k in felder){if(r[k]===undefined||(form.hand.has(k)&&!(form.gid&&k==='thema')))continue;if(!(k in form.auto))form.auto[k]=lies(k);setz(k,r[k]);if(felder[k])da.push(felder[k])}
+ for(const k in form.auto)if(r[k]===undefined&&!form.hand.has(k)){setz(k,form.auto[k]);delete form.auto[k];if(k==='person')personDa()}
+ for(const k in felder){if(r[k]===undefined||(form.hand.has(k)&&!(form.gid&&k==='thema')))continue;if(!(k in form.auto))form.auto[k]=lies(k);const vor=form.auto[k];setz(k,['bedarf','stoert','bisher','chef'].includes(k)&&vor&&!vor.includes(r[k])?vor+(k==='bedarf'||k==='stoert'?'\n':', ')+r[k]:r[k]);if(k==='person')personDa();if(felder[k])da.push(felder[k])}
  if(r.dabei&&!form.hand.has('wer'))setz('wer',[...new Set([D.name(ich()),...r.dabei])].filter(Boolean).join(', '));
- if(r.telefon||r.email)$('mehr').open=true;
+ if(r.telefon||r.mobil||r.email)$('mehr').open=true;
  form.offen=true;merke();schon();
  const fehlt=[!lies('name')&&'das Büro',!lies('faellig')&&lies('status')!=='abgesagt'&&'der Termin zum Melden'].filter(Boolean);
  info(`Erkannt: ${[lies('name'),...da.map(x=>x==='Termin'?'melden am '+dat(lies('faellig'),'short'):x)].filter(Boolean).join(', ')||'nur der Text'}.${fehlt.length?` Es ${fehlt.length>1?'fehlen':'fehlt'} noch ${fehlt.join(' und ')}.`:''} Schau kurz drüber und speichere dann.`);
